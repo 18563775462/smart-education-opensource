@@ -1,10 +1,12 @@
-碰到问题，请在 <https://gitee.com/zhijiantianya/ruoyi-vue-pro/issues> 搜索是否存在相似的 issue。
+碰到问题，请先在本仓库的 Issues 页面搜索是否存在相似问题。
+
+> 注意：本仓库仅供查看学习，禁止商用，禁止用于毕业设计。
 
 不按照模板提交的 issue，会被系统自动删除。
 
 ### 基本信息
 
-- ruoyi-vue-pro 版本：
+- 智慧教育平台版本：
 - 操作系统：
 - 数据库：
 
