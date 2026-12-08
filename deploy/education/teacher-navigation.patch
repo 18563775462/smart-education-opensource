@@ -1,0 +1,94 @@
+diff --git a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/router/guard.ts b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/router/guard.ts
+--- a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/router/guard.ts
++++ b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/router/guard.ts
+@@ -1,4 +1,6 @@
+ import type { Router } from 'vue-router';
++
++import type { MenuRecordRaw } from '@vben/types';
+ 
+ import { LOGIN_PATH } from '@vben/constants';
+ import { $t } from '@vben/locales';
+@@ -14,6 +16,33 @@
+ import { useAuthStore } from '#/store';
+ 
+ import { generateAccess } from './access';
++
++const juniorTeacherRoles = new Set([
++  'edu_junior_teacher',
++  'edu_junior_head_teacher',
++]);
++const juniorTeacherHome = '/edu/agent';
++const overviewPaths = new Set([
++  '/dashboard',
++  '/dashboard/analytics',
++  '/edu/dashboard',
++]);
++
++function usesJuniorTeacherNavigation(roles: string[]) {
++  return roles.length > 0 && roles.every((role) => juniorTeacherRoles.has(role));
++}
++
++function juniorTeacherMenus(menus: MenuRecordRaw[]): MenuRecordRaw[] {
++  return menus.flatMap((menu) => {
++    if (overviewPaths.has(menu.path)) {
++      return [];
++    }
++    if (menu.children?.length) {
++      return juniorTeacherMenus(menu.children ?? []);
++    }
++    return [{ ...menu, parent: undefined, parents: [] }];
++  });
++}
+ 
+ /**
+  * 通用守卫配置
+@@ -93,6 +122,12 @@
+ 
+     // 是否已经生成过动态路由
+     if (accessStore.isAccessChecked) {
++      if (
++        usesJuniorTeacherNavigation(userStore.userRoles ?? []) &&
++        overviewPaths.has(to.path)
++      ) {
++        return { path: juniorTeacherHome, replace: true };
++      }
+       return true;
+     }
+ 
+@@ -119,6 +154,7 @@
+       }
+     }
+     const userRoles = userStore.userRoles ?? [];
++    const useJuniorTeacherNavigation = usesJuniorTeacherNavigation(userRoles);
+ 
+     // 生成菜单和路由
+     const { accessibleMenus, accessibleRoutes } = await generateAccess({
+@@ -129,7 +165,17 @@
+     });
+ 
+     // 保存菜单信息和路由信息
+-    accessStore.setAccessMenus(accessibleMenus);
++    accessStore.setAccessMenus(
++      useJuniorTeacherNavigation
++        ? accessibleMenus
++            .filter((menu) => !overviewPaths.has(menu.path))
++            .flatMap((menu) =>
++              menu.path === '/edu'
++                ? juniorTeacherMenus(menu.children ?? [])
++                : [menu],
++            )
++        : accessibleMenus,
++    );
+     accessStore.setAccessRoutes(accessibleRoutes);
+     accessStore.setIsAccessChecked(true);
+     userStore.setUserRoles(userRoles);
+@@ -139,6 +185,9 @@
+         : to.fullPath)) as string;
+ 
+     const resolved = router.resolve(decodeURIComponent(redirectPath));
++    if (useJuniorTeacherNavigation && overviewPaths.has(resolved.path)) {
++      return { path: juniorTeacherHome, replace: true };
++    }
+     // 桌面端默认首页固定为 Agent 工作区。后端菜单的父级路径在不同环境可能是
+     // /edu 或 /education，这里以实际注册的 EducationAgent 路由为准，
+     // 避免登录后被带到不存在的路径显示 404。

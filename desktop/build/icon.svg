@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="188" y1="112" x2="856" y2="920" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8098ff" />
+      <stop offset="0.46" stop-color="#4d6bfe" />
+      <stop offset="1" stop-color="#6d3dff" />
+    </linearGradient>
+    <radialGradient id="sheen" cx="0" cy="0" r="1" gradientTransform="translate(300 196) rotate(46) scale(700)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.22" />
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="cap" x1="512" y1="268" x2="512" y2="742" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" />
+      <stop offset="1" stop-color="#e3e9ff" />
+    </linearGradient>
+    <linearGradient id="spark" x1="456" y1="352" x2="576" y2="472" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#5b7bff" />
+      <stop offset="1" stop-color="#7a4dff" />
+    </linearGradient>
+    <filter id="shadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="22" stdDeviation="28" flood-color="#14205c" flood-opacity="0.32" />
+    </filter>
+  </defs>
+  <rect x="76" y="76" width="872" height="872" rx="202" fill="url(#bg)" />
+  <rect x="76" y="76" width="872" height="872" rx="202" fill="url(#sheen)" />
+  <g filter="url(#shadow)">
+    <path d="M512 248 L842 400 L512 552 L182 400 Z" fill="url(#cap)" />
+    <path d="M398 486 C446 516 578 516 626 486 L626 590 C626 664 398 664 398 590 Z" fill="url(#cap)" />
+    <path d="M842 400 C866 468 868 552 864 624" fill="none" stroke="#ffffff" stroke-linecap="round" stroke-width="22" />
+    <circle cx="864" cy="654" r="26" fill="#ffffff" />
+  </g>
+  <path d="M512 328 L548 400 L620 436 L548 472 L512 544 L476 472 L404 436 L476 400 Z" fill="url(#spark)" />
+</svg>

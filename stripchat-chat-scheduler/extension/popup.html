@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>直播间评论定时器</title>
+  <link rel="stylesheet" href="popup.css">
+  <script src="rooms.js" defer></script>
+  <script src="popup.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <h1>评论定时器</h1>
+        <p>为已打开的直播间设置公开评论</p>
+      </div>
+      <button id="stop-all" class="danger" type="button" disabled>全部停止</button>
+    </header>
+    <p id="message" role="status"></p>
+    <section id="rooms" aria-label="已打开的直播间"></section>
+  </main>
+  <template id="room-template">
+    <form class="room">
+      <h2></h2>
+      <p class="status"></p>
+      <label>评论内容
+        <input class="comment" type="text" maxlength="500" required autocomplete="off" placeholder="输入一行评论">
+      </label>
+      <div class="controls">
+        <label>间隔（秒）
+          <input class="interval" type="number" min="1" max="86400" step="1" value="60" required>
+        </label>
+        <button class="stop danger" type="button" hidden>停止</button>
+        <button class="start" type="submit">开始定时发送</button>
+      </div>
+      <p class="error" role="status"></p>
+    </form>
+  </template>
+</body>
+</html>

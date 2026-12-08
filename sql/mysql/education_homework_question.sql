@@ -1,0 +1,47 @@
+-- 作业与题库联动：作业题目快照、学生逐题作答与自动判分记录。可重复执行。
+CREATE TABLE IF NOT EXISTS `edu_homework_question` (
+  `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
+  `tenant_id` bigint NOT NULL DEFAULT 0 COMMENT '租户编号',
+  `school_id` bigint NOT NULL DEFAULT 0 COMMENT '学校编号',
+  `homework_id` bigint NOT NULL COMMENT '作业编号',
+  `question_id` bigint NOT NULL COMMENT '题库题目编号',
+  `question_no` varchar(32) NOT NULL COMMENT '题号',
+  `score` decimal(8,2) NOT NULL COMMENT '本题分值',
+  `sort` int NOT NULL DEFAULT 0 COMMENT '排序',
+  `snapshot_json` longtext NULL COMMENT '选题时冻结的题目内容、答案与知识点',
+  `snapshot_version` int NULL COMMENT '快照格式版本',
+  `snapshot_hash` varchar(64) NULL COMMENT '快照SHA-256',
+  `snapshot_captured_at` datetime NULL COMMENT '快照捕获时间',
+  `creator` varchar(64) NULL DEFAULT '', `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updater` varchar(64) NULL DEFAULT '', `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `deleted` bit(1) NOT NULL DEFAULT b'0',
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uk_homework_question` (`tenant_id`, `homework_id`, `question_id`, `deleted`),
+  UNIQUE KEY `uk_homework_question_no` (`tenant_id`, `homework_id`, `question_no`, `deleted`),
+  KEY `idx_homework_question_sort` (`tenant_id`, `homework_id`, `sort`, `deleted`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='作业题目';
+
+CREATE TABLE IF NOT EXISTS `edu_homework_question_record` (
+  `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
+  `tenant_id` bigint NOT NULL DEFAULT 0 COMMENT '租户编号',
+  `school_id` bigint NOT NULL DEFAULT 0 COMMENT '学校编号',
+  `homework_id` bigint NOT NULL COMMENT '作业编号',
+  `submission_id` bigint NOT NULL COMMENT '作业提交编号',
+  `homework_question_id` bigint NOT NULL COMMENT '作业题目编号',
+  `question_id` bigint NOT NULL COMMENT '题库题目编号',
+  `student_id` bigint NOT NULL COMMENT '学生编号',
+  `student_answer` longtext NULL COMMENT '学生作答',
+  `correct_answer` longtext NULL COMMENT '判分时冻结的参考答案',
+  `correct_flag` bit(1) NULL COMMENT '是否正确；主观题为空',
+  `score` decimal(8,2) NULL COMMENT '本题得分；未批改时为空',
+  `full_score` decimal(8,2) NOT NULL DEFAULT 0 COMMENT '本题满分',
+  `review_status` tinyint NOT NULL DEFAULT 0 COMMENT '阅卷状态：0待阅 1已判分',
+  `graded_time` datetime NULL COMMENT '判分时间',
+  `creator` varchar(64) NULL DEFAULT '', `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updater` varchar(64) NULL DEFAULT '', `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `deleted` bit(1) NOT NULL DEFAULT b'0',
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uk_homework_submission_question` (`tenant_id`, `submission_id`, `homework_question_id`, `deleted`),
+  KEY `idx_homework_record_homework` (`tenant_id`, `homework_id`, `student_id`, `deleted`),
+  KEY `idx_homework_record_question` (`tenant_id`, `question_id`, `deleted`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='作业逐题作答记录';

@@ -1,0 +1,107 @@
+server:
+  port: 48080
+  forward-headers-strategy: framework
+spring:
+  config:
+    import: configtree:/run/secrets/java/
+  datasource:
+    druid:
+      web-stat-filter:
+        enabled: false
+      stat-view-servlet:
+        enabled: false
+    dynamic:
+      primary: master
+      strict: true
+      druid:
+        initial-size: 1
+        min-idle: 1
+        max-active: 20
+        validation-query: SELECT 1
+        test-while-idle: true
+      datasource:
+        master:
+          driver-class-name: com.mysql.cj.jdbc.Driver
+          url: jdbc:mysql://mysql:3306/${MYSQL_DATABASE:education}?useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&nullCatalogMeansCurrent=true&rewriteBatchedStatements=true
+          username: education
+        slave:
+          lazy: true
+          driver-class-name: com.mysql.cj.jdbc.Driver
+          url: jdbc:mysql://mysql:3306/${MYSQL_DATABASE:education}?useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&nullCatalogMeansCurrent=true&rewriteBatchedStatements=true
+          username: education
+  data:
+    redis:
+      host: redis
+      port: 6379
+      database: 0
+  boot:
+    admin:
+      server:
+        enabled: false
+      client:
+        enabled: false
+  ai:
+    vectorstore:
+      qdrant:
+        host: qdrant
+        port: 6334
+    ollama:
+      base-url: http://ollama:11434
+    deepseek:
+      api-key: ${DEEPSEEK_API_KEY:disabled-until-configured}
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
+knife4j:
+  enable: false
+justauth:
+  enabled: false
+# The shared system SocialClientService requires SDK beans even when social
+# login is disabled. These explicit sentinels are NOT usable provider credentials.
+wx:
+  mp:
+    app-id: disabled-until-configured
+    secret: disabled-until-configured
+    config-storage:
+      type: RedisTemplate
+  miniapp:
+    appid: disabled-until-configured
+    secret: disabled-until-configured
+    config-storage:
+      type: RedisTemplate
+flowable:
+  database-schema-update: false
+logging:
+  file:
+    name: /app/logs/server.log
+  level:
+    cn.iocoder.yudao: INFO
+yudao:
+  captcha:
+    enable: true
+  security:
+    mock-enable: false
+  demo: false
+  api-encrypt:
+    enable: false
+  web:
+    admin-ui:
+      url: ${PUBLIC_ORIGIN}
+  ai:
+    education-agent-v2:
+      rag:
+        lexical-index-path: /app/data/education-rag-lexical
+        local-rerank-enabled: true
+        local-rerank-token-file: /run/secrets/reranker-token
+        local-rerank-url: http://127.0.0.1:48091/v1/rerank
+        local-rerank-timeout-seconds: 60

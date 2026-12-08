@@ -1,0 +1,4 @@
+# Offline release/migration tests, with no database driver or credentials.
+pytest==8.4.2
+cryptography==50.0.2
+PyYAML==6.0.2

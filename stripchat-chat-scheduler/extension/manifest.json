@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "直播间评论定时器",
+  "version": "1.0.0",
+  "description": "为已打开的 Stripchat 直播间设置独立的公开评论定时任务。",
+  "permissions": ["storage"],
+  "host_permissions": ["https://*.stripchat.com/*"],
+  "action": {
+    "default_title": "直播间评论定时器",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://*.stripchat.com/*"],
+      "js": ["rooms.js", "chat.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

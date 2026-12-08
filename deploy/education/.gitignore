@@ -1,0 +1,7 @@
+staging*/
+release/
+secrets/
+.env
+*.log
+__pycache__/
+nginx-runtime.conf

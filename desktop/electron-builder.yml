@@ -1,0 +1,84 @@
+appId: com.example.education.agent
+productName: 智慧教育 Agent
+copyright: Copyright © 2026 Smart Education Team
+directories:
+  output: release
+  buildResources: build
+files:
+  - dist/**
+  - '!dist/**/*.map'
+  - package.json
+  # Node-API 原生模块：随包发布，由 asarUnpack 解包后由主进程加载
+  - native/memory/build/Release/*.node
+extraResources:
+  - from: build/icon.png
+    to: icon.png
+  - from: build/trayTemplate.png
+    to: trayTemplate.png
+  - from: build/trayTemplate@2x.png
+    to: trayTemplate@2x.png
+protocols:
+  - name: 智慧教育 Agent
+    schemes:
+      - edu-agent
+asar: true
+# serialport 使用 N-API 预编译二进制，无需按 Electron ABI 重新编译；
+# .node 必须解包到 app.asar 之外才能被主进程加载。
+npmRebuild: false
+asarUnpack:
+  - '**/*.node'
+compression: normal
+win:
+  icon: build/icon.png
+  target:
+    - target: nsis
+      arch:
+        - x64
+  artifactName: education-agent-${version}-${arch}.${ext}
+  publish:
+    provider: generic
+    url: https://edu.example.com/desktop/releases/win32/x64/
+  extraResources:
+    - from: vendor/naps2/App
+      to: naps2
+    - from: vendor/naps2/NOTICE.txt
+      to: naps2/NOTICE.txt
+nsis:
+  differentialPackage: store-asar
+  oneClick: false
+  allowElevation: true
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: 智慧教育 Agent
+  uninstallDisplayName: 智慧教育 Agent
+  runAfterFinish: true
+  deleteAppDataOnUninstall: false
+mac:
+  target:
+    - target: dmg
+      arch:
+        - arm64
+        - x64
+    - target: zip
+      arch:
+        - arm64
+        - x64
+  artifactName: education-agent-${version}-${arch}.${ext}
+  publish:
+    provider: generic
+    url: https://edu.example.com/desktop/releases/darwin/${arch}/
+  category: public.app-category.education
+  hardenedRuntime: true
+  # 硬化运行时的能力白名单；缺项会导致麦克风/摄像头/原生模块静默失效。
+  entitlements: build/entitlements.mac.plist
+  entitlementsInherit: build/entitlements.mac.plist
+  extendInfo:
+    # 显式覆盖 Electron 自带的英文占位文案（"This app needs access to ..."）。
+    # 麦克风同时服务白板直播与 IM 语音，文案需覆盖两种用途。
+    NSMicrophoneUsageDescription: 用于白板直播讲解、IM 语音消息与通话时采集你的声音。
+    NSCameraUsageDescription: 用于 IM 视频通话时采集你的画面；不开启通话时不会访问摄像头。
+    # 屏幕录制：白板直播共享窗口需要（macOS 15+ 需声明，否则首次共享无提示）
+    NSScreenCaptureUsageDescription: 用于白板直播时共享当前应用窗口画面。
+dmg:
+  title: 智慧教育 Agent

@@ -1,0 +1,44 @@
+:root {
+  color-scheme: light dark;
+  font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: #181c28;
+  background: #f3f5f9;
+  --panel: #fff;
+  --border: #d5d9e3;
+  --muted: #555f73;
+  --blue: #2b50c7;
+  --danger: #9e2840;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color: #ecedf2;
+    background: #181c27;
+    --panel: #222838;
+    --border: #4a5268;
+    --muted: #b9c2d5;
+    --blue: #355acb;
+    --danger: #ffacbd;
+  }
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { width: 390px; margin: 0; }
+main { padding: 16px; }
+header, .controls { display: flex; gap: 10px; align-items: end; }
+header { justify-content: space-between; align-items: center; }
+h1 { margin: 0; font-size: 20px; }
+h2 { margin: 0; font-size: 16px; overflow-wrap: anywhere; }
+header p, .status, #message { margin: 5px 0 0; color: var(--muted); font-size: 12px; }
+#rooms { display: grid; gap: 10px; margin-top: 12px; }
+.room { padding: 13px; border: 1px solid var(--border); border-radius: 12px; background: var(--panel); }
+label { display: grid; gap: 5px; margin-top: 10px; font-size: 12px; }
+input, button { font: inherit; border: 1px solid var(--border); border-radius: 7px; }
+input { width: 100%; padding: 8px; color: inherit; background: transparent; }
+.controls label { width: 106px; margin-right: auto; }
+button { padding: 8px 11px; background: var(--blue); color: white; border-color: transparent; cursor: pointer; font-size: 12px; }
+button.danger { background: transparent; border-color: var(--border); color: var(--danger); }
+button:disabled, input:disabled { opacity: .55; cursor: default; }
+.error { color: var(--danger); margin: 8px 0 0; font-size: 12px; }
+.error:empty, #message:empty { display: none; }

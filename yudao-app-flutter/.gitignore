@@ -1,0 +1,60 @@
+# Miscellaneous
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.build/
+.buildlog/
+.history
+.svn/
+.swiftpm/
+migrate_working_dir/
+
+# IntelliJ related
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# The .vscode folder contains launch configuration and tasks you configure in
+# VS Code which you may wish to be included in version control, so this line
+# is commented out by default.
+#.vscode/
+
+# Flutter/Dart/Pub related
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+/build/
+/coverage/
+
+# Symbolication related
+app.*.symbols
+
+# Obfuscation related
+app.*.map.json
+
+# Android Studio will place build artifacts here
+/android/app/debug
+/android/app/profile
+/android/app/release
+
+# Environment variables
+.env
+
+# Native dependency caches and generated toolchain metadata
+/android/build/
+**/oh_modules/
+**/ohos/BuildProfile.ets
+**/ohos/oh-package-lock.json5
+
+# 发布产物与崩溃栈还原符号。
+# mapping.txt / symbols 是还原混淆后崩溃栈的唯一凭据，体积大且含内部类名，
+# 不进入版本库；由 scripts/build-release.sh 归档到 outputs/release/<版本>/，
+# 请随每个版本单独长期保存。
+/outputs/

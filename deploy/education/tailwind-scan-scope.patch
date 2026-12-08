@@ -1,0 +1,20 @@
+--- a/internal/tailwind-config/src/theme.css
++++ b/internal/tailwind-config/src/theme.css
+@@ -1,4 +1,4 @@
+-@import 'tailwindcss';
++@import 'tailwindcss' source(none);
+ @import 'tw-animate-css';
+ 
+ @plugin '@tailwindcss/typography';
+@@ -9,6 +9,11 @@
+ @source '../../../apps/';
+ @source '../../../docs/';
+ @source '../../../playground/';
++
++/* Explicit monorepo sources must not traverse dependency links or build output. */
++@source not '../../../**/node_modules';
++@source not '../../../**/dist';
++@source not '../../../**/.turbo';
+ 
+ /* Dark mode uses .dark class selector, not prefers-color-scheme */
+ @custom-variant dark (&:is(.dark *));

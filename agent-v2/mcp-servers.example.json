@@ -1,0 +1,11 @@
+[
+  {
+    "name": "math",
+    "url": "http://127.0.0.1:48092/mcp",
+    "tenant_ids": [1, 121, 122],
+    "audiences": ["STAFF", "STUDENT", "PARENT"],
+    "read_only_tools": ["calculate", "sample_function"],
+    "categories": ["math"],
+    "timeout_seconds": 15
+  }
+]

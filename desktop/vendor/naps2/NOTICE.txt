@@ -1,0 +1,16 @@
+第三方组件声明 / Third-Party Notice
+
+组件名称：NAPS2
+版本：8.5.1（Windows x64 便携版）
+许可证：GNU General Public License v2.0 or later (GPL-2.0+)
+项目主页：https://github.com/cyanfish/naps2
+官方下载：https://www.naps2.com/download
+
+本软件将 NAPS2 便携版随 Windows 安装包一起分发，并仅通过
+NAPS2.Console.exe 命令行方式调用其扫描能力。NAPS2 作为独立程序运行，
+其完整许可证文本见同目录下的 App/license.txt。
+
+NAPS2 源代码获取方式：
+https://github.com/cyanfish/naps2
+
+如需书面获取源代码，请联系本软件发行方。

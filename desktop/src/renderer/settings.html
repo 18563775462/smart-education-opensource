@@ -1,0 +1,834 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>设置</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f4f6fb;
+        --card: #ffffff;
+        --card-border: rgba(15, 23, 42, 0.08);
+        --text: #111827;
+        --muted: #6b7280;
+        --accent: #4d6bfe;
+        --accent-hover: #3d5bf0;
+        --danger: #dc2626;
+        --success: #059669;
+        --input-bg: #f9fafb;
+        --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0f1115;
+          --card: #181b22;
+          --card-border: rgba(255, 255, 255, 0.08);
+          --text: #f3f4f6;
+          --muted: #9ca3af;
+          --accent: #8ba1ff;
+          --accent-hover: #a8b8ff;
+          --danger: #f87171;
+          --success: #34d399;
+          --input-bg: #11141a;
+          --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+        }
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+      }
+
+      body {
+        padding: 22px;
+        overflow-y: auto;
+        background: var(--bg);
+        color: var(--text);
+        font-family:
+          -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei',
+          sans-serif;
+        font-size: 13px;
+      }
+
+      .page {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        max-width: 720px;
+        min-height: 100%;
+        margin: 0 auto;
+      }
+
+      .header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .logo {
+        display: grid;
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, #6f8cff, #7a4dff);
+        color: #fff;
+        font-weight: 700;
+        place-items: center;
+      }
+
+      .header h1 {
+        margin: 0;
+        font-size: 18px;
+      }
+
+      .header p {
+        margin: 2px 0 0;
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .version {
+        margin-left: auto;
+        color: var(--muted);
+        font-size: 11px;
+      }
+
+      .card {
+        padding: 16px 18px;
+        border: 1px solid var(--card-border);
+        border-radius: 14px;
+        background: var(--card);
+        box-shadow: var(--shadow);
+      }
+
+      .card h2 {
+        margin: 0 0 12px;
+        font-size: 13px;
+        font-weight: 600;
+      }
+
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 10px 0;
+        border-top: 1px solid var(--card-border);
+      }
+
+      .row:first-of-type {
+        padding-top: 0;
+        border-top: 0;
+      }
+
+      .row:last-of-type {
+        padding-bottom: 0;
+      }
+
+      .row span {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        gap: 3px;
+      }
+
+      .row strong {
+        font-size: 13px;
+        font-weight: 500;
+      }
+
+      .row small,
+      .field small {
+        color: var(--muted);
+        font-size: 11px;
+        line-height: 1.5;
+      }
+
+      .switch {
+        position: relative;
+        width: 38px;
+        height: 22px;
+        margin: 0;
+        border-radius: 999px;
+        background: #d1d5db;
+        cursor: pointer;
+        transition: background 0.15s ease;
+        appearance: none;
+      }
+
+      .switch::after {
+        position: absolute;
+        top: 3px;
+        left: 3px;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: #fff;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+        content: '';
+        transition: transform 0.15s ease;
+      }
+
+      .switch:checked {
+        background: var(--accent);
+      }
+
+      .switch:checked::after {
+        transform: translateX(16px);
+      }
+
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .field > span {
+        font-size: 12px;
+        font-weight: 500;
+      }
+
+      input[type='text'],
+      input[type='url'] {
+        width: 100%;
+        padding: 9px 11px;
+        border: 1px solid var(--card-border);
+        border-radius: 9px;
+        outline: none;
+        background: var(--input-bg);
+        color: var(--text);
+        font-family: inherit;
+        font-size: 13px;
+      }
+
+      input[type='text']:focus,
+      input[type='url']:focus {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px rgb(77 107 254 / 12%);
+      }
+
+      .footer {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: auto;
+        padding-top: 4px;
+      }
+
+      .status {
+        flex: 1;
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .status.error {
+        color: var(--danger);
+      }
+
+      .status.success {
+        color: var(--success);
+      }
+
+      .actions {
+        display: flex;
+        gap: 8px;
+      }
+
+      button {
+        padding: 9px 18px;
+        border: 0;
+        border-radius: 9px;
+        background: var(--accent);
+        color: #fff;
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background: var(--accent-hover);
+      }
+
+      button.secondary {
+        border: 1px solid var(--card-border);
+        background: transparent;
+        color: var(--text);
+      }
+
+      button.secondary:hover {
+        background: var(--input-bg);
+      }
+
+      button:disabled {
+        cursor: default;
+        opacity: 0.55;
+      }
+
+      button.small {
+        padding: 6px 12px;
+        font-size: 11px;
+        white-space: nowrap;
+      }
+
+      .mini-actions {
+        display: flex;
+        flex: none;
+        gap: 6px;
+      }
+
+      .badge {
+        flex: none;
+        padding: 3px 9px;
+        border-radius: 999px;
+        background: rgb(5 150 105 / 12%);
+        color: var(--success);
+        font-size: 11px;
+        font-weight: 600;
+      }
+
+      .badge.warning {
+        background: rgb(217 119 6 / 14%);
+        color: #d97706;
+      }
+
+      .path {
+        overflow-wrap: anywhere;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 10.5px;
+      }
+
+      .device-list {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        margin: 2px 0 10px;
+      }
+
+      .device-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 10px;
+        border: 1px solid var(--card-border);
+        border-radius: 9px;
+        background: var(--input-bg);
+      }
+
+      .device-item > span {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        gap: 2px;
+        min-width: 0;
+      }
+
+      .device-item strong {
+        overflow-wrap: anywhere;
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      .device-item small {
+        overflow-wrap: anywhere;
+        color: var(--muted);
+        font-size: 10.5px;
+        line-height: 1.5;
+      }
+
+      .device-empty {
+        padding: 6px 2px 10px;
+        color: var(--muted);
+        font-size: 11px;
+        line-height: 1.6;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <header class="header">
+        <div class="logo">智</div>
+        <div>
+          <h1>设置</h1>
+          <p>桌面客户端偏好与服务器</p>
+        </div>
+        <span class="version" id="version"></span>
+      </header>
+
+      <section class="card">
+        <h2>启动与窗口</h2>
+        <label class="row">
+          <span>
+            <strong>开机启动</strong>
+            <small>登录系统后自动在后台启动客户端</small>
+          </span>
+          <input class="switch" id="launchAtLogin" type="checkbox" />
+        </label>
+        <label class="row">
+          <span>
+            <strong>关闭窗口时驻留托盘</strong>
+            <small>关闭主窗口后继续接收通知，可从托盘重新打开</small>
+          </span>
+          <input class="switch" id="closeToTray" type="checkbox" />
+        </label>
+      </section>
+
+      <section class="card">
+        <h2>快捷提问</h2>
+        <label class="field">
+          <span>全局快捷键</span>
+          <input
+            id="quickInputShortcut"
+            placeholder="Alt+Space"
+            spellcheck="false"
+            type="text"
+          />
+          <small>例如 Alt+Space、Command+Shift+Space，保存后立即生效</small>
+        </label>
+      </section>
+
+      <section class="card">
+        <h2>设备与打印</h2>
+        <div class="row">
+          <span>
+            <strong>串口设备</strong>
+            <small id="serialHint">检测本机 COM / tty 设备</small>
+          </span>
+          <div class="mini-actions">
+            <button class="secondary small" id="refreshSerial" type="button">
+              刷新
+            </button>
+          </div>
+        </div>
+        <div class="device-list" id="serialList">
+          <div class="device-empty">正在检测…</div>
+        </div>
+        <div class="row">
+          <span>
+            <strong>打印机</strong>
+            <small id="printerHint">检测系统已安装打印机，可发送测试页</small>
+          </span>
+          <div class="mini-actions">
+            <button class="secondary small" id="refreshPrinters" type="button">
+              刷新
+            </button>
+          </div>
+        </div>
+        <div class="device-list" id="printerList">
+          <div class="device-empty">正在检测…</div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>服务器</h2>
+        <label class="field">
+          <span>服务地址</span>
+          <input
+            id="serverBase"
+            placeholder="https://edu.example.com"
+            spellcheck="false"
+            type="url"
+          />
+          <small id="configPath"></small>
+        </label>
+      </section>
+
+      <section class="card">
+        <h2>软件更新</h2>
+        <div class="row">
+          <span>
+            <strong>版本检查</strong>
+            <small id="updateHint">连接更新服务检查是否有新版本</small>
+          </span>
+          <div class="mini-actions">
+            <button class="secondary small" id="checkUpdate" type="button">检查更新</button>
+          </div>
+        </div>
+        <div class="row" id="updateRow" hidden>
+          <span>
+            <strong id="updateTitle"></strong>
+            <small id="updateNotes"></small>
+          </span>
+          <button class="small" id="downloadUpdate" type="button" hidden>立即下载</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>本地数据</h2>
+        <div class="row">
+          <span>
+            <strong>存储位置</strong>
+            <small class="path" id="storagePath">加载中…</small>
+          </span>
+          <div class="mini-actions">
+            <button class="secondary small" id="openStorage" type="button">打开</button>
+            <button class="secondary small" id="chooseStorage" type="button">更改</button>
+          </div>
+        </div>
+        <div class="row">
+          <span>
+            <strong>聊天记录加密</strong>
+            <small id="storageEncryption">加载中…</small>
+          </span>
+          <span class="badge" id="storageBadge">检测中</span>
+        </div>
+        <div class="row">
+          <span>
+            <strong>已用空间</strong>
+            <small id="storageSize">加载中…</small>
+          </span>
+          <button class="secondary small" id="clearCache" type="button">清空聊天缓存</button>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span class="status" id="status"></span>
+        <div class="actions">
+          <button class="secondary" id="cancel" type="button">取消</button>
+          <button id="save" type="button">保存</button>
+        </div>
+      </footer>
+    </main>
+
+    <script>
+      const $ = (id) => document.getElementById(id);
+      let originalServer = '';
+
+      function showStatus(message, type) {
+        const status = $('status');
+        status.textContent = message || '';
+        status.className = `status${type ? ` ${type}` : ''}`;
+      }
+
+      function formatBytes(size) {
+        if (!size) return '0 B';
+        if (size < 1024) return `${size} B`;
+        if (size < 1024 * 1024) return `${(size / 1024).toFixed(1)} KB`;
+        return `${(size / 1024 / 1024).toFixed(1)} MB`;
+      }
+
+      async function loadStorage() {
+        const info = await window.yudaoDesktop.getStorageInfo();
+        $('storagePath').textContent = info.path;
+        $('storageEncryption').textContent = info.encryption;
+        $('storageBadge').textContent = info.encrypted ? '已加密' : '未加密';
+        $('storageBadge').className = `badge${info.encrypted ? '' : ' warning'}`;
+        $('storageSize').textContent = `${formatBytes(info.bytes)} · ${info.files} 个文件`;
+      }
+
+      function renderDeviceEmpty(container, text) {
+        container.textContent = '';
+        const empty = document.createElement('div');
+        empty.className = 'device-empty';
+        empty.textContent = text;
+        container.append(empty);
+      }
+
+      async function loadSerial() {
+        const container = $('serialList');
+        $('refreshSerial').disabled = true;
+        renderDeviceEmpty(container, '正在检测…');
+        try {
+          const status = await window.yudaoDesktop.listSerialPorts();
+          container.textContent = '';
+          if (status.ports.length) {
+            $('serialHint').textContent = `已检测到 ${status.ports.length} 个串口设备`;
+          } else {
+            $('serialHint').textContent =
+              status.error || status.hint || '未检测到串口设备';
+          }
+          if (!status.ports.length) {
+            renderDeviceEmpty(
+              container,
+              status.hint || status.error || '未检测到串口设备',
+            );
+            return;
+          }
+          status.ports.forEach((port) => {
+            const item = document.createElement('div');
+            item.className = 'device-item';
+            const info = document.createElement('span');
+            const title = document.createElement('strong');
+            title.textContent = port.manufacturer
+              ? `${port.manufacturer} (${port.path})`
+              : port.path;
+            const meta = document.createElement('small');
+            const details = [
+              port.pnpId,
+              port.serialNumber ? `序列号 ${port.serialNumber}` : '',
+              port.vendorId ? `VID ${port.vendorId}` : '',
+              port.productId ? `PID ${port.productId}` : '',
+            ].filter(Boolean);
+            meta.textContent = details.length
+              ? details.join(' · ')
+              : '无更多设备信息';
+            info.append(title, meta);
+            item.append(info);
+            container.append(item);
+          });
+        } catch (error) {
+          $('serialHint').textContent = '串口检测失败';
+          renderDeviceEmpty(container, error?.message || '串口检测失败');
+        } finally {
+          $('refreshSerial').disabled = false;
+        }
+      }
+
+      async function loadPrinters() {
+        const container = $('printerList');
+        $('refreshPrinters').disabled = true;
+        renderDeviceEmpty(container, '正在检测…');
+        try {
+          const printers = await window.yudaoDesktop.listPrinters();
+          container.textContent = '';
+          $('printerHint').textContent = printers.length
+            ? `已检测到 ${printers.length} 台打印机`
+            : '未检测到打印机，请先在系统设置中安装打印机驱动';
+          if (!printers.length) {
+            renderDeviceEmpty(container, '未检测到打印机');
+            return;
+          }
+          printers.forEach((printer) => {
+            const item = document.createElement('div');
+            item.className = 'device-item';
+            const info = document.createElement('span');
+            const title = document.createElement('strong');
+            title.textContent = printer.displayName || printer.name;
+            const meta = document.createElement('small');
+            meta.textContent = [printer.name, printer.description]
+              .filter(Boolean)
+              .join(' · ');
+            info.append(title, meta);
+            item.append(info);
+            if (printer.isDefault) {
+              const badge = document.createElement('span');
+              badge.className = 'badge';
+              badge.textContent = '默认';
+              item.append(badge);
+            }
+            const test = document.createElement('button');
+            test.className = 'secondary small';
+            test.type = 'button';
+            test.textContent = '测试打印';
+            test.addEventListener('click', () => {
+              test.disabled = true;
+              showStatus('正在发送测试页…');
+              window.yudaoDesktop
+                .printTestPage(printer.name)
+                .then((result) => {
+                  showStatus(
+                    result.success
+                      ? '测试页已发送'
+                      : `打印失败：${result.failureReason || '未知原因'}`,
+                    result.success ? 'success' : 'error',
+                  );
+                })
+                .catch((error) => {
+                  showStatus(error?.message || '打印失败', 'error');
+                })
+                .finally(() => {
+                  test.disabled = false;
+                });
+            });
+            item.append(test);
+            container.append(item);
+          });
+        } catch (error) {
+          $('printerHint').textContent = '打印机检测失败';
+          renderDeviceEmpty(container, error?.message || '打印机检测失败');
+        } finally {
+          $('refreshPrinters').disabled = false;
+        }
+      }
+
+      async function load() {
+        const [settings, config, appInfo] = await Promise.all([
+          window.yudaoDesktop.getSettings(),
+          window.yudaoDesktop.getConfig(),
+          window.yudaoDesktop.getAppInfo(),
+        ]);
+        $('launchAtLogin').checked = settings.launchAtLogin;
+        $('closeToTray').checked = settings.closeToTray;
+        $('quickInputShortcut').value = settings.quickInputShortcut;
+        $('serverBase').value = settings.serverBase;
+        $('configPath').textContent = `配置文件：${config.configPath}`;
+        $('version').textContent = `v${appInfo.version}`;
+        originalServer = settings.serverBase;
+      }
+
+      async function save() {
+        const serverBase = $('serverBase').value.trim();
+        const quickInputShortcut = $('quickInputShortcut').value.trim();
+        if (!serverBase) {
+          showStatus('请输入服务器地址', 'error');
+          return;
+        }
+        if (!quickInputShortcut) {
+          showStatus('请输入快捷提问快捷键', 'error');
+          return;
+        }
+        $('save').disabled = true;
+        showStatus('正在保存…');
+        try {
+          await window.yudaoDesktop.updateSettings({
+            closeToTray: $('closeToTray').checked,
+            launchAtLogin: $('launchAtLogin').checked,
+            quickInputShortcut,
+          });
+          if (serverBase !== originalServer) {
+            await window.yudaoDesktop.setServer(serverBase);
+            originalServer = serverBase;
+          }
+          showStatus('已保存', 'success');
+          setTimeout(() => void window.yudaoDesktop.closeSettings(), 600);
+        } catch (error) {
+          showStatus(error?.message || '保存失败', 'error');
+          $('save').disabled = false;
+        }
+      }
+
+      $('save').addEventListener('click', save);
+      $('cancel').addEventListener('click', () =>
+        void window.yudaoDesktop.closeSettings(),
+      );
+      $('openStorage').addEventListener('click', () => {
+        void window.yudaoDesktop.openStorageDir().catch((error) => {
+          showStatus(error?.message || '无法打开存储目录', 'error');
+        });
+      });
+      $('chooseStorage').addEventListener('click', () => {
+        void window.yudaoDesktop
+          .chooseStorageDir()
+          .then(async (result) => {
+            if (result.canceled) return;
+            await loadStorage();
+            showStatus('存储位置已更新', 'success');
+          })
+          .catch((error) => {
+            showStatus(error?.message || '更改存储位置失败', 'error');
+          });
+      });
+      let pendingDownloadUrl = '';
+      let downloadInApp = false;
+      let updateState = 'idle';
+
+      function showUpdateStatus(status) {
+        updateState = status.state;
+        const button = $('downloadUpdate');
+        $('checkUpdate').disabled = status.state === 'downloading' || status.state === 'ready';
+        if (status.state === 'downloading' || status.state === 'ready') {
+          const ready = status.state === 'ready';
+          $('updateRow').hidden = false;
+          $('updateTitle').textContent = `v${status.version}`;
+          $('updateHint').textContent = ready
+            ? '更新已下载，可重启安装'
+            : status.percent === undefined
+              ? '正在准备更新…'
+              : `正在下载更新 ${status.percent}%`;
+          button.textContent = ready ? '重启安装' : '正在下载…';
+          button.disabled = !ready;
+          button.hidden = false;
+        } else if (status.state === 'error') {
+          $('updateHint').textContent = `更新失败：${status.message}`;
+          button.disabled = false;
+          button.textContent = '重试下载';
+        }
+      }
+
+      window.yudaoDesktop.onUpdateStatus(showUpdateStatus);
+      void window.yudaoDesktop.getUpdateStatus().then(showUpdateStatus).catch(console.warn);
+
+      $('checkUpdate').addEventListener('click', () => {
+        if (updateState === 'downloading' || updateState === 'ready') return;
+        const button = $('checkUpdate');
+        button.disabled = true;
+        $('updateHint').textContent = '正在检查更新…';
+        $('updateRow').hidden = true;
+        window.yudaoDesktop
+          .checkUpdate()
+          .then((result) => {
+            if (result.error) {
+              $('updateHint').textContent = `检查失败：${result.error}`;
+              return;
+            }
+            if (!result.hasUpdate) {
+              $('updateHint').textContent = `已是最新版本（v${result.currentVersion}）`;
+              return;
+            }
+            $('updateHint').textContent = `当前版本 v${result.currentVersion}`;
+            $('updateRow').hidden = false;
+            $('updateTitle').textContent = `发现新版本 v${result.latestVersion}`;
+            $('updateNotes').textContent =
+              result.notes ||
+              (result.publishedAt
+                ? `发布时间：${result.publishedAt}`
+                : '可下载安装新版本');
+            pendingDownloadUrl = result.downloadUrl || '';
+            downloadInApp = result.downloadInApp === true;
+            $('downloadUpdate').textContent = '立即下载';
+            $('downloadUpdate').disabled = false;
+            $('downloadUpdate').hidden = !downloadInApp && !pendingDownloadUrl;
+          })
+          .catch((error) => {
+            $('updateHint').textContent = error?.message || '检查更新失败';
+          })
+          .finally(() => {
+            button.disabled = updateState === 'downloading' || updateState === 'ready';
+          });
+      });
+      $('downloadUpdate').addEventListener('click', () => {
+        const action = updateState === 'ready'
+          ? window.yudaoDesktop.installUpdate()
+          : downloadInApp
+            ? window.yudaoDesktop.downloadUpdate()
+            : window.yudaoDesktop.openExternal(pendingDownloadUrl);
+        void action.catch((error) => {
+          $('updateHint').textContent = error?.message || '更新操作失败';
+        });
+      });
+      $('clearCache').addEventListener('click', () => {
+        if (!window.confirm('将删除本机加密缓存的聊天记录，云端记录不受影响，确定清空？')) {
+          return;
+        }
+        void window.yudaoDesktop
+          .clearConversationCache()
+          .then(async (result) => {
+            await loadStorage();
+            showStatus(
+              result.removed ? `已清理 ${result.removed} 个缓存文件` : '本地暂无聊天缓存',
+              'success',
+            );
+          })
+          .catch((error) => {
+            showStatus(error?.message || '清空缓存失败', 'error');
+          });
+      });
+      $('refreshSerial').addEventListener('click', () => {
+        void loadSerial();
+      });
+      $('refreshPrinters').addEventListener('click', () => {
+        void loadPrinters();
+      });
+      window.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+          void window.yudaoDesktop.closeSettings();
+        }
+      });
+
+      void load().catch((error) => {
+        showStatus(error?.message || '加载设置失败', 'error');
+      });
+      void loadStorage().catch((error) => {
+        showStatus(error?.message || '读取本地存储信息失败', 'error');
+      });
+      void loadSerial();
+      void loadPrinters();
+    </script>
+  </body>
+</html>

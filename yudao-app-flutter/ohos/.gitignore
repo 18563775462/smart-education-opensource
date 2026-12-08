@@ -1,0 +1,30 @@
+/node_modules
+/oh_modules
+/local.properties
+/.idea
+**/build
+/.hvigor
+.cxx
+/.clangd
+/.clang-format
+/.clang-tidy
+**/.test
+**/BuildProfile.ets
+**/oh-package-lock.json5
+/package.json
+/package-lock.json
+
+**/src/main/resources/rawfile/flutter_assets/
+**/libs/**/libapp.so
+**/libs/**/libflutter.so
+**/libs/**/libvmservice_snapshot.so
+
+# 签名材料：绝不入库。
+# build-profile.json5 只保留空占位符，真实凭据由 scripts/gen-signing.sh
+# 从环境变量注入，或放在 build-profile.local.json5（本文件已忽略）。
+/build-profile.local.json5
+*.p12
+*.cer
+*.p7b
+*.keystore
+*.jks

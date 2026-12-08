@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  macOS 硬化运行时（hardenedRuntime: true）下的能力声明。
+
+  这些 entitlement 在 adhoc 签名阶段不生效，但一旦换成 Developer ID 签名 + 公证，
+  缺少对应项会导致能力「静默失效」而不是报错：
+    - 缺 audio-input  → 白板直播与 IM 语音没有声音，且无错误提示
+    - 缺 camera       → IM 视频通话黑屏
+    - 缺 allow-jit / allow-unsigned-executable-memory → Electron 启动即崩
+    - 缺 disable-library-validation → edu_memory.node 与 serialport 加载失败（会静默降级）
+  修改本文件后必须重新签名并复测上述四项能力。
+-->
+<plist version="1.0">
+<dict>
+	<!-- 麦克风：白板直播讲解、IM 语音消息与通话 -->
+	<key>com.apple.security.device.audio-input</key>
+	<true/>
+
+	<!-- 摄像头：IM 视频通话 -->
+	<key>com.apple.security.device.camera</key>
+	<true/>
+
+	<!-- Electron / V8 运行必需 -->
+	<key>com.apple.security.cs.allow-jit</key>
+	<true/>
+	<key>com.apple.security.cs.allow-unsigned-executable-memory</key>
+	<true/>
+
+	<!-- 允许加载自带原生模块（edu_memory.node）与 serialport 的预编译二进制 -->
+	<key>com.apple.security.cs.disable-library-validation</key>
+	<true/>
+
+	<!-- 出站网络：业务 API、Agent WebSocket、更新检查 -->
+	<key>com.apple.security.network.client</key>
+	<true/>
+
+	<!-- 扫描仪（NAPS2/SANE）与打印：需要访问用户选择的文件与外设 -->
+	<key>com.apple.security.files.user-selected.read-write</key>
+	<true/>
+</dict>
+</plist>

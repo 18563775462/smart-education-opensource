@@ -1,0 +1,17 @@
+{
+  "description": "已有白板联调教材的人工标注小样本，仅作检索回归，不代表真实课程质量或上线门槛。",
+  "topK": 20,
+  "topN": 5,
+  "cases": [
+    {"id": "math-function", "query": "二次函数的图像是什么形状？", "expectedDocumentIds": [2]},
+    {"id": "chinese-review", "query": "学而时习之是什么意思？", "expectedDocumentIds": [3]},
+    {"id": "english-gerund", "query": "I like reading books 中 like 后为什么用 gerund？", "expectedDocumentIds": [4]},
+    {"id": "physics-path", "query": "串联电路的电流有几条通过路径？", "expectedDocumentIds": [5]},
+    {"id": "physics-paraphrase", "query": "几个灯泡首尾相接形成一个回路，一个断开其他还能亮吗？", "expectedDocumentIds": [5]},
+    {"id": "ethics-evidence", "query": "分析网络案例应该怎样区分事实与观点、权利和义务？", "expectedDocumentIds": [6]},
+    {"id": "computing-debug", "query": "算法调试需要检查哪些边界条件和循环条件？", "expectedDocumentIds": [7]},
+    {"id": "art-appreciation", "query": "赏析美术作品时从构图、色彩和媒介技法怎么看？", "expectedDocumentIds": [8]},
+    {"id": "music-score", "query": "读乐谱要识别哪些谱号、拍号和力度记号？", "expectedDocumentIds": [9]},
+    {"id": "sports-safety", "query": "体育动作观察包括哪些阶段和安全要求？", "expectedDocumentIds": [10]}
+  ]
+}

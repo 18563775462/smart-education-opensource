@@ -1,0 +1,4 @@
+# Isolated sidecar environment; do not install into the Agent V2 environment.
+# Versions verified against the package index by the parent implementation task.
+torch==2.14.1
+transformers==5.20.2

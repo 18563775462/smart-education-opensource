@@ -1,0 +1,66 @@
+{
+  // HarmonyOS 签名配置。
+  //
+  // 安全约定：本文件不得包含任何真实密码或密钥库路径。
+  // 真实值由 ohos/scripts/gen-signing.sh 从环境变量生成到
+  // build-profile.local.json5（已被 .gitignore 忽略），
+  // 或在 CI 中通过环境变量注入后由脚本覆盖本文件的占位符。
+  //
+  // 需要的环境变量：
+  //   HOS_KEYSTORE_FILE      签名密钥库文件（.p12）路径
+  //   HOS_KEYSTORE_PASSWORD  密钥库口令
+  //   HOS_KEY_ALIAS          密钥别名
+  //   HOS_KEY_PASSWORD       密钥口令
+  //   HOS_CERT_PATH          证书链文件（.cer）路径
+  //   HOS_PROFILE_PATH       Profile 文件（.p7b）路径
+  "app": {
+    "signingConfigs": [
+      {
+        "name": "default",
+        "type": "HarmonyOS",
+        "material": {
+          "storeFile": "",
+          "storePassword": "",
+          "keyAlias": "",
+          "keyPassword": "",
+          "signAlg": "SHA256withECDSA",
+          "certpath": "",
+          "profile": ""
+        }
+      }
+    ],
+    "products": [
+      {
+        "name": "default",
+        "signingConfig": "default",
+        "compatibleSdkVersion": "5.1.0(18)",
+        "runtimeOS": "HarmonyOS"
+      }
+    ],
+    "buildModeSet": [
+      {
+        "name": "debug"
+      },
+      {
+        "name": "profile"
+      },
+      {
+        "name": "release"
+      }
+    ]
+  },
+  "modules": [
+    {
+      "name": "entry",
+      "srcPath": "./entry",
+      "targets": [
+        {
+          "name": "default",
+          "applyToProducts": [
+            "default"
+          ]
+        }
+      ]
+    }
+  ]
+}

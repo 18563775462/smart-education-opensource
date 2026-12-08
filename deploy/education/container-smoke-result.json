@@ -1,0 +1,12 @@
+{
+  "platform": "linux/amd64",
+  "sourceDataCopied": false,
+  "paidModelCalls": 0,
+  "checks": {
+    "schemaOnlyImport": true,
+    "javaContainerHealth": true,
+    "anonymousApiRejected": true,
+    "agentPersistentHealth": true
+  },
+  "status": "PASS"
+}

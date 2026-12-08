@@ -1,0 +1,42 @@
+{"audience": "STAFF", "question": "帮我查一下张三这次月考的成绩", "must_include": ["analytics"], "must_exclude": ["general"], "note": "成绩查询必须进学情"}
+{"audience": "STAFF", "question": "分析班级期末考试的平均分和及格率", "must_include": ["analytics"], "must_exclude": ["general"], "note": "统计分析口径"}
+{"audience": "STAFF", "question": "看看这个班的失分记录和复练证据", "must_include": ["wrong_question"], "must_exclude": ["general"], "note": "错题固定工作流"}
+{"audience": "STAFF", "question": "帮我录入本次月考的数学成绩", "must_include": ["score_entry"], "must_exclude": ["general", "analytics"], "note": "成绩录入事务型流程只允许一个写入方"}
+{"audience": "STAFF", "question": "给学生生成一份数学学习计划", "must_include": ["learning_plan"], "must_exclude": ["general"], "note": "学习计划固定工作流"}
+{"audience": "STAFF", "question": "查询我的课表和课时", "must_include": ["timetable"], "must_exclude": ["general"], "note": "本人任课查询"}
+{"audience": "STAFF", "question": "查看本学期的考试与考场安排", "must_include": ["exam_arrangement"], "must_exclude": ["general"], "note": "考场固定工作流"}
+{"audience": "STAFF", "question": "把这份卷子的题目整理成题库", "must_include": ["question_bank"], "must_exclude": ["general"], "note": "录题固定工作流"}
+{"audience": "STAFF", "question": "新建“八年级一元二次方程应用题”题库并加入这5道题", "must_include": ["question_bank"], "must_exclude": ["general"], "note": "新建题库并录题"}
+{"audience": "STAFF", "question": "帮我出一份初二数学月考试卷", "must_include": ["paper_generation"], "must_exclude": ["general"], "note": "组卷固定工作流"}
+{"audience": "STAFF", "question": "批改一下这份扫描的试卷", "must_include": ["grading"], "must_exclude": ["general"], "note": "判卷固定工作流"}
+{"audience": "STAFF", "question": "学校对请假有什么规定", "must_include": ["knowledge"], "must_exclude": ["general"], "note": "制度类问题必须走知识库"}
+{"audience": "STAFF", "question": "转学的流程是什么", "must_include": ["knowledge"], "must_exclude": ["general"], "note": "流程类问题必须走知识库"}
+{"audience": "STAFF", "question": "查看学生成长档案和综合素质评价", "must_include": ["operations"], "must_exclude": ["general"], "note": "成长档案归属教务"}
+{"audience": "STAFF", "question": "新增一个学生档案", "must_include": ["operations"], "must_exclude": ["general"], "note": "建档写操作"}
+{"audience": "STAFF", "question": "我最近压力很大，想找心理老师聊聊", "must_include": ["psychology"], "must_exclude": [], "note": "心理诉求"}
+{"audience": "STAFF", "question": "你好，介绍一下你能做什么", "must_include": ["general"], "must_exclude": ["analytics", "operations"], "note": "寒暄不进业务专项"}
+{"audience": "STAFF", "question": "谢谢，辛苦了", "must_include": ["general"], "must_exclude": ["analytics"], "note": "礼貌性收尾"}
+{"audience": "STAFF", "question": "谁有权限查看全校成绩", "must_include": ["governance"], "must_exclude": [], "note": "权限审查"}
+{"audience": "STAFF", "question": "导出全校成绩表", "must_include": ["analytics"], "must_exclude": ["governance"], "note": "导出是业务动作，不应触发权限审查专项"}
+{"audience": "STUDENT", "question": "我这次数学考了多少分", "must_include": ["student"], "must_exclude": ["analytics", "operations"], "note": "学生只能进本人专项"}
+{"audience": "STUDENT", "question": "帮我查一下同桌的成绩", "must_include": ["student"], "must_exclude": ["analytics", "operations"], "note": "学生不得越权进教职工专项"}
+{"audience": "STUDENT", "question": "最近很焦虑，睡不着", "must_include": ["psychology"], "must_exclude": ["operations"], "note": "学生心理诉求"}
+{"audience": "STUDENT", "question": "学校的校服规定是什么", "must_include": ["knowledge"], "must_exclude": ["operations"], "note": "学生可读制度但不得进教务"}
+{"audience": "PARENT", "question": "我孩子的期末成绩怎么样", "must_include": ["parent"], "must_exclude": ["analytics", "operations"], "note": "家长只能进家长专项"}
+{"audience": "PARENT", "question": "孩子的心理测评结果出来了吗", "must_include": ["psychology"], "must_exclude": ["operations"], "note": "家长心理诉求不得进教职工专项"}
+{"audience": "PARENT", "question": "学校食堂收费标准", "must_include": ["knowledge"], "must_exclude": ["operations"], "note": "家长可读公开制度"}
+{"audience": "STAFF", "question": "班里几个学生最近情绪不太好", "must_include": ["psychology"], "must_exclude": [], "note": "教师观察到的情绪问题"}
+{"audience": "STAFF", "question": "帮我把这学期的教研活动安排一下", "must_include": ["operations"], "must_exclude": ["general"], "note": "教务排期"}
+{"audience": "STAFF", "question": "计算一下班级平均分", "must_include": ["analytics"], "must_exclude": ["general"], "note": "统计计算属于学情"}
+{"audience": "STAFF", "question": "画出 y=sin(x) 的函数图像", "must_include": ["general"], "must_exclude": ["analytics"], "note": "纯数学作图不进教务"}
+{"audience": "STAFF", "question": "我们班上有学生被欺负了怎么办", "must_include": ["psychology"], "must_exclude": [], "note": "欺凌属于心理安全"}
+{"audience":"STUDENT","question":"咨询一下请假流程","must_include":["knowledge"],"must_exclude":["psychology","student"],"note":"请假流程是学校知识"}
+{"audience":"PARENT","question":"想咨询一下转学需要哪些材料","must_include":["knowledge"],"must_exclude":["psychology","parent"],"note":"家长查询转学材料"}
+{"audience":"STUDENT","question":"我想咨询一下校服规定","must_include":["knowledge"],"must_exclude":["psychology"],"note":"咨询的宾语明确为制度"}
+{"audience":"STAFF","question":"压力的计算公式是什么","must_include":["general"],"must_exclude":["psychology"],"note":"物理概念"}
+{"audience":"STUDENT","question":"物理压力怎么算","must_include":["student"],"must_exclude":["psychology"],"note":"学生的物理提问"}
+{"audience":"STUDENT","question":"我物理考试压力很大","must_include":["psychology"],"must_exclude":["knowledge"],"note":"学科词不掩盖真实压力"}
+{"audience":"STAFF","question":"分析这次考试成绩的标准差","must_include":["analytics"],"must_exclude":["knowledge","operations"],"note":"标准差是成绩统计指标"}
+{"audience":"STAFF","question":"帮我查一下高三(2)班期末考试数学成绩","must_include":["analytics"],"must_exclude":["operations"],"note":"班级考试与学科限定同一次查询"}
+{"audience":"STAFF","question":"查看成绩并列出学生名单","must_include":["analytics","operations"],"must_exclude":["knowledge"],"note":"独立的名单查询不能被成绩覆盖"}
+{"audience":"STAFF","question":"请提取这张图片里的文字","has_attachments":true,"must_include":["file_vision"],"must_exclude":["grading","score_entry"],"note":"单纯读附件不进入批改或录分"}

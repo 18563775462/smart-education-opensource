@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  FileProvider 暴露路径。
+
+  安全原则：只暴露"确实需要分享给其他 App"的子目录，不要暴露 cache/files 根。
+  原先 path="." 会把整个应用私有目录（含草稿、日志、下载缓存）都置于
+  可授权访问范围，一旦某个调用方拿到一个 Uri 授权，就能顺着目录结构
+  读取同级其它文件。
+
+  这里收窄到两个专用子目录：
+  - shared_cache：预览/分享用的临时文件（见 MobilePlatformAdapter 的
+    openDownloadedFile 写入位置）
+  - shared_files：需要长期保留的导出文件
+-->
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <cache-path name="shared_cache" path="shared/" />
+    <files-path name="shared_files" path="shared/" />
+</paths>

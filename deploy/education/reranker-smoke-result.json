@@ -1,0 +1,70 @@
+{
+  "test": "linux-amd64-reranker-isolated-smoke",
+  "marker": "education-reranker-smoke-2d45bc80d5",
+  "startedAt": "2026-10-25T21:18:32.270030+00:00",
+  "paidModelCalls": 0,
+  "businessApiCalls": 0,
+  "network": "none",
+  "readonlyModel": true,
+  "memoryLimitMiB": 4500,
+  "cpuThreads": 1,
+  "status": "PASSED",
+  "stage": "complete",
+  "cleanup": {
+    "education-reranker-smoke-2d45bc80d5-model": true,
+    "education-reranker-smoke-2d45bc80d5-init": true,
+    "education-reranker-smoke-2d45bc80d5-token": true
+  },
+  "priorAttempts": [
+    {
+      "test": "linux-amd64-reranker-isolated-smoke",
+      "marker": "education-reranker-smoke-3d66d2431d",
+      "startedAt": "2026-10-25T21:16:42.347066+00:00",
+      "paidModelCalls": 0,
+      "businessApiCalls": 0,
+      "network": "none",
+      "readonlyModel": true,
+      "memoryLimitMiB": 4500,
+      "cpuThreads": 1,
+      "status": "FAILED",
+      "stage": "check-resource-budget",
+      "cleanup": {},
+      "mainSmokeEnded": true,
+      "errorType": "OTHER_RUNNING_CONTAINERS_PREVENT_SAFE_MEMORY_BUDGET",
+      "finishedAt": "2026-10-25T21:17:00.690940+00:00"
+    }
+  ],
+  "dockerMemoryBytes": 6198099968,
+  "baselineOtherContainerBytes": 144493773,
+  "imageId": "sha256:c4a34a1f33f7035f58caedd8d7a0a414f9bf1acc8113c12faf85b9286018febc",
+  "architecture": "amd64",
+  "os": "linux",
+  "health": {
+    "status": "UP",
+    "model": "BAAI/bge-reranker-v2-m3",
+    "device": "cpu"
+  },
+  "modelLoadedSeconds": 117.869,
+  "inference": {
+    "httpStatus": 200,
+    "results": [
+      {
+        "id": "quadratic",
+        "score": 0.8940271139144897
+      },
+      {
+        "id": "geometry",
+        "score": 0.001747304922901094
+      }
+    ]
+  },
+  "inferenceSeconds": 83.609,
+  "runtimeProof": {
+    "networkMode": "none",
+    "readOnlyRootfs": true,
+    "user": "10001:10001",
+    "publishedPorts": {},
+    "modelMountReadOnly": true
+  },
+  "finishedAt": "2026-10-25T21:22:00.082979+00:00"
+}

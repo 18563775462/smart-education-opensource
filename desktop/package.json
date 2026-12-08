@@ -1,0 +1,39 @@
+{
+  "name": "education-agent-desktop",
+  "version": "0.3.10",
+  "private": true,
+  "description": "智慧教育 Agent 桌面客户端（Windows 首发、macOS 兼容）",
+  "author": "Smart Education Team",
+  "main": "dist/main/index.js",
+  "scripts": {
+    "build": "node scripts/build-native.mjs && tsc -p tsconfig.json && esbuild src/preload/index.ts --bundle --platform=node --format=cjs --external:electron --outfile=dist/preload/index.js && node scripts/copy-renderer.mjs",
+    "build:web": "node scripts/build-web.mjs",
+    "build:all": "npm run build:web && npm run build",
+    "build:native": "node scripts/build-native.mjs",
+    "fetch:naps2": "node scripts/fetch-naps2.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "dev": "npm run build && cross-env AGENT_DESKTOP_DEV=1 electron .",
+    "start": "npm run build && electron .",
+    "pack": "npm run build:all && electron-builder --dir",
+    "dist:win": "npm run fetch:naps2 && cross-env EDU_NATIVE_FORCE=1 npm run build:all && node scripts/build-release.mjs win32",
+    "dist:mac": "cross-env EDU_NATIVE_FORCE=1 npm run build:all && node scripts/build-release.mjs darwin",
+    "stage:update": "node scripts/stage-update.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "cross-env": "^10.1.0",
+    "electron": "^45.2.3",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "node-gyp": "^12.4.0",
+    "playwright-core": "^1.65.0",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "electron-updater": "6.8.12",
+    "serialport": "^13.0.0"
+  }
+}

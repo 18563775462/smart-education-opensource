@@ -1,0 +1,28 @@
+{
+  "agents": {
+    "analytics": {
+      "enabled": true,
+      "tool_categories": ["score", "exam", "analytics", "people", "catalog"],
+      "write_tools": [],
+      "prompt_append": "",
+      "skills_enabled": true
+    },
+    "score_entry": {
+      "enabled": true,
+      "tool_categories": ["exam", "score", "catalog", "people"],
+      "write_tools": ["education_propose_score_batch_save"],
+      "skills_enabled": true
+    },
+    "paper_generation": {
+      "enabled": false
+    }
+  },
+  "skills": {
+    "math-investigation": {
+      "enabled": true
+    },
+    "learning-plan-design": {
+      "agents": ["learning_plan", "operations"]
+    }
+  }
+}

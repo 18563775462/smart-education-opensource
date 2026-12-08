@@ -1,0 +1,21 @@
+name: ruoyi-vue-pro-ai
+
+volumes:
+  qdrant-data: {}
+
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.19.0
+    container_name: education-qdrant
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:6333:6333" # REST API 与管理界面
+      - "127.0.0.1:6334:6334" # Spring AI gRPC
+    volumes:
+      - qdrant-data:/qdrant/storage
+    healthcheck:
+      test: ["CMD", "bash", "-c", "</dev/tcp/127.0.0.1/6333"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+      start_period: 10s

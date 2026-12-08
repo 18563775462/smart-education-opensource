@@ -1,0 +1,167 @@
+name: Education quality
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: education-quality-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  java:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+          cache-dependency-path: '**/pom.xml'
+      - name: Test education, AI and shared security changes; build server
+        run: bash script/check-education.sh java
+      - name: Retain test reports, including failures and explicit skips
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: education-java-tests
+          path: '**/target/surefire-reports/TEST-*.xml'
+          if-no-files-found: warn
+          retention-days: 14
+
+  pc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CI: 'true'
+      NODE_OPTIONS: --max-old-space-size=8192
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: yudao-ui/yudao-ui-admin-vben-master/.node-version
+      - uses: pnpm/action-setup@v6
+        with:
+          package_json_file: yudao-ui/yudao-ui-admin-vben-master/package.json
+          cache: true
+          cache_dependency_path: yudao-ui/yudao-ui-admin-vben-master/pnpm-lock.yaml
+      - name: Install the committed dependency graph
+        working-directory: yudao-ui/yudao-ui-admin-vben-master
+        run: pnpm install --frozen-lockfile
+      - name: Component tests, full Element Plus typecheck and production build
+        run: bash script/check-education.sh frontend
+
+  agent:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:16.14-alpine
+        env:
+          POSTGRES_USER: education_agent
+          POSTGRES_PASSWORD: education_agent_ci
+          POSTGRES_DB: education_stream_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U education_agent -d education_stream_test"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: |
+            agent-v2/pyproject.toml
+            deploy/education/agent-requirements-linux-amd64-py313.lock
+      - name: Install Agent and test dependencies with Linux runtime constraints
+        run: python -m pip install -c deploy/education/agent-requirements-linux-amd64-py313.lock -e './agent-v2[dev]'
+      - run: bash script/check-education.sh agent
+        env:
+          EDU_PYTHON_BIN: python
+          EDU_AGENT_STREAM_TEST_DSN: postgresql://education_agent:education_agent_ci@127.0.0.1:5432/education_stream_test
+
+  reranker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: rag-reranker/requirements-*.txt
+      - name: Install protocol-test dependencies (no model weights)
+        run: python -m pip install -r rag-reranker/requirements-runtime.txt -r rag-reranker/requirements-test.txt
+      - run: bash script/check-education.sh reranker
+        env:
+          EDU_PYTHON_BIN: python
+
+  release-tools:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: script/requirements-test.txt
+      - run: python -m pip install -r script/requirements-test.txt
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: yudao-ui/yudao-ui-admin-vben-master/.node-version
+      - name: Prepare the official image for isolated proxy integration tests
+        run: docker pull nginx:1.30.6-alpine
+      - name: Offline migration, backup and deployment regression
+        run: bash script/check-education.sh tools
+        env:
+          EDU_PYTHON_BIN: python
+
+  mobile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.41.9'
+          channel: stable
+          cache: true
+      - name: Resolve the committed mobile dependency graph
+        working-directory: yudao-app-flutter
+        run: flutter pub get --enforce-lockfile
+      - name: Analyze and test mobile business flows
+        run: bash script/check-education.sh mobile
+      - name: Verify Android compilation without production signing credentials
+        working-directory: yudao-app-flutter
+        run: flutter build apk --debug --no-pub
+
+  mobile-ios:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.41.9'
+          channel: stable
+          cache: true
+      - working-directory: yudao-app-flutter
+        run: flutter pub get --enforce-lockfile
+      - name: Verify simulator build without signing credentials
+        working-directory: yudao-app-flutter
+        run: flutter build ios --simulator --debug --no-pub

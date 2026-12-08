@@ -1,0 +1,1841 @@
+diff --git a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/ai/image/manager/index.vue b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/ai/image/manager/index.vue
+--- a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/ai/image/manager/index.vue
++++ b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/ai/image/manager/index.vue
+@@ -2,8 +2,7 @@
+ import type { VxeTableGridOptions } from '#/adapter/vxe-table';
+ import type { AiImageApi } from '#/api/ai/image';
+ 
+-import { confirm, DocAlert, Page } from '@vben/common-ui';
+-
++import { confirm, Page } from '@vben/common-ui';
+ import { ElLoading, ElMessage } from 'element-plus';
+ 
+ import { ACTION_ICON, TableAction, useVbenVxeGrid } from '#/adapter/vxe-table';
+@@ -85,10 +84,7 @@
+ 
+ <template>
+   <Page auto-content-height>
+-    <template #doc>
+-      <DocAlert title="AI 绘图创作" url="https://doc.iocoder.cn/ai/image/" />
+-    </template>
+-    <Grid table-title="绘画管理列表">
++    <Grid filter-card>
+       <template #actions="{ row }">
+         <TableAction
+           :actions="[
+diff --git a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/ai/knowledge/knowledge/index.vue b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/ai/knowledge/knowledge/index.vue
+--- a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/ai/knowledge/knowledge/index.vue
++++ b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/ai/knowledge/knowledge/index.vue
+@@ -4,8 +4,7 @@
+ 
+ import { useRouter } from 'vue-router';
+ 
+-import { DocAlert, Page, useVbenModal } from '@vben/common-ui';
+-
++import { Page, useVbenModal } from '@vben/common-ui';
+ import { ElLoading, ElMessage } from 'element-plus';
+ 
+ import { ACTION_ICON, TableAction, useVbenVxeGrid } from '#/adapter/vxe-table';
+@@ -102,11 +101,8 @@
+ 
+ <template>
+   <Page auto-content-height>
+-    <template #doc>
+-      <DocAlert title="AI 手册" url="https://doc.iocoder.cn/ai/build/" />
+-    </template>
+     <FormModal @success="handleRefresh" />
+-    <Grid table-title="AI 知识库列表">
++    <Grid filter-card>
+       <template #toolbar-tools>
+         <TableAction
+           :actions="[
+diff --git a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/ai/mindmap/manager/index.vue b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/ai/mindmap/manager/index.vue
+--- a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/ai/mindmap/manager/index.vue
++++ b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/ai/mindmap/manager/index.vue
+@@ -2,8 +2,7 @@
+ import type { VxeTableGridOptions } from '#/adapter/vxe-table';
+ import type { AiMindmapApi } from '#/api/ai/mindmap';
+ 
+-import { DocAlert, Page, useVbenDrawer } from '@vben/common-ui';
+-
++import { Page, useVbenDrawer } from '@vben/common-ui';
+ import { ElLoading, ElMessage } from 'element-plus';
+ 
+ import { ACTION_ICON, TableAction, useVbenVxeGrid } from '#/adapter/vxe-table';
+@@ -76,10 +75,6 @@
+ 
+ <template>
+   <Page auto-content-height>
+-    <template #doc>
+-      <DocAlert title="AI 思维导图" url="https://doc.iocoder.cn/ai/mindmap/" />
+-    </template>
+-
+     <Drawer class="w-3/5">
+       <Right
+         :generated-content="drawerApi.getData() as any"
+@@ -88,7 +83,7 @@
+         :is-start="false"
+       />
+     </Drawer>
+-    <Grid table-title="思维导图管理列表">
++    <Grid filter-card>
+       <template #actions="{ row }">
+         <TableAction
+           :actions="[
+diff --git a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/ai/model/apiKey/index.vue b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/ai/model/apiKey/index.vue
+--- a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/ai/model/apiKey/index.vue
++++ b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/ai/model/apiKey/index.vue
+@@ -2,8 +2,7 @@
+ import type { VxeTableGridOptions } from '#/adapter/vxe-table';
+ import type { AiModelApiKeyApi } from '#/api/ai/model/apiKey';
+ 
+-import { DocAlert, Page, useVbenModal } from '@vben/common-ui';
+-
++import { Page, useVbenModal } from '@vben/common-ui';
+ import { ElLoading, ElMessage } from 'element-plus';
+ 
+ import { ACTION_ICON, TableAction, useVbenVxeGrid } from '#/adapter/vxe-table';
+@@ -80,11 +79,8 @@
+ 
+ <template>
+   <Page auto-content-height>
+-    <template #doc>
+-      <DocAlert title="AI 手册" url="https://doc.iocoder.cn/ai/build/" />
+-    </template>
+     <FormModal @success="handleRefresh" />
+-    <Grid table-title="API  密钥列表">
++    <Grid filter-card>
+       <template #toolbar-tools>
+         <TableAction
+           :actions="[
+diff --git a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/ai/model/chatRole/index.vue b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/ai/model/chatRole/index.vue
+--- a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/ai/model/chatRole/index.vue
++++ b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/ai/model/chatRole/index.vue
+@@ -2,8 +2,7 @@
+ import type { VxeTableGridOptions } from '#/adapter/vxe-table';
+ import type { AiModelChatRoleApi } from '#/api/ai/model/chatRole';
+ 
+-import { DocAlert, Page, useVbenModal } from '@vben/common-ui';
+-
++import { Page, useVbenModal } from '@vben/common-ui';
+ import { ElLoading, ElMessage } from 'element-plus';
+ 
+ import { ACTION_ICON, TableAction, useVbenVxeGrid } from '#/adapter/vxe-table';
+@@ -80,11 +79,8 @@
+ 
+ <template>
+   <Page auto-content-height>
+-    <template #doc>
+-      <DocAlert title="AI 对话聊天" url="https://doc.iocoder.cn/ai/chat/" />
+-    </template>
+     <FormModal @success="handleRefresh" />
+-    <Grid table-title="聊天角色列表">
++    <Grid filter-card>
+       <template #toolbar-tools>
+         <TableAction
+           :actions="[
+diff --git a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/ai/model/model/index.vue b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/ai/model/model/index.vue
+--- a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/ai/model/model/index.vue
++++ b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/ai/model/model/index.vue
+@@ -2,8 +2,7 @@
+ import type { VxeTableGridOptions } from '#/adapter/vxe-table';
+ import type { AiModelModelApi } from '#/api/ai/model/model';
+ 
+-import { DocAlert, Page, useVbenModal } from '@vben/common-ui';
+-
++import { Page, useVbenModal } from '@vben/common-ui';
+ import { ElLoading, ElMessage } from 'element-plus';
+ 
+ import { ACTION_ICON, TableAction, useVbenVxeGrid } from '#/adapter/vxe-table';
+@@ -80,11 +79,8 @@
+ 
+ <template>
+   <Page auto-content-height>
+-    <template #doc>
+-      <DocAlert title="AI 手册" url="https://doc.iocoder.cn/ai/build/" />
+-    </template>
+     <FormModal @success="handleRefresh" />
+-    <Grid table-title="模型配置列表">
++    <Grid filter-card>
+       <template #toolbar-tools>
+         <TableAction
+           :actions="[
+diff --git a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/ai/model/tool/index.vue b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/ai/model/tool/index.vue
+--- a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/ai/model/tool/index.vue
++++ b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/ai/model/tool/index.vue
+@@ -2,8 +2,7 @@
+ import type { VxeTableGridOptions } from '#/adapter/vxe-table';
+ import type { AiModelToolApi } from '#/api/ai/model/tool';
+ 
+-import { DocAlert, Page, useVbenModal } from '@vben/common-ui';
+-
++import { Page, useVbenModal } from '@vben/common-ui';
+ import { ElLoading, ElMessage } from 'element-plus';
+ 
+ import { ACTION_ICON, TableAction, useVbenVxeGrid } from '#/adapter/vxe-table';
+@@ -80,14 +79,8 @@
+ 
+ <template>
+   <Page auto-content-height>
+-    <template #doc>
+-      <DocAlert
+-        title="AI 工具调用（function calling）"
+-        url="https://doc.iocoder.cn/ai/tool/"
+-      />
+-    </template>
+     <FormModal @success="handleRefresh" />
+-    <Grid table-title="工具列表">
++    <Grid filter-card>
+       <template #toolbar-tools>
+         <TableAction
+           :actions="[
+diff --git a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/ai/music/manager/index.vue b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/ai/music/manager/index.vue
+--- a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/ai/music/manager/index.vue
++++ b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/ai/music/manager/index.vue
+@@ -2,8 +2,7 @@
+ import type { VxeTableGridOptions } from '#/adapter/vxe-table';
+ import type { AiMusicApi } from '#/api/ai/music';
+ 
+-import { confirm, DocAlert, Page } from '@vben/common-ui';
+-
++import { confirm, Page } from '@vben/common-ui';
+ import { ElButton, ElLoading, ElMessage } from 'element-plus';
+ 
+ import { ACTION_ICON, TableAction, useVbenVxeGrid } from '#/adapter/vxe-table';
+@@ -85,10 +84,7 @@
+ 
+ <template>
+   <Page auto-content-height>
+-    <template #doc>
+-      <DocAlert title="AI 音乐创作" url="https://doc.iocoder.cn/ai/music/" />
+-    </template>
+-    <Grid table-title="音乐管理列表">
++    <Grid filter-card>
+       <template #toolbar-tools>
+         <TableAction :actions="[]" />
+       </template>
+diff --git a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/ai/workflow/index.vue b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/ai/workflow/index.vue
+--- a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/ai/workflow/index.vue
++++ b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/ai/workflow/index.vue
+@@ -80,7 +80,7 @@
+ 
+ <template>
+   <Page auto-content-height>
+-    <Grid table-title="AI 工作流列表">
++    <Grid filter-card>
+       <template #toolbar-tools>
+         <TableAction
+           :actions="[
+diff --git a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/ai/write/manager/index.vue b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/ai/write/manager/index.vue
+--- a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/ai/write/manager/index.vue
++++ b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/ai/write/manager/index.vue
+@@ -2,8 +2,7 @@
+ import type { VxeTableGridOptions } from '#/adapter/vxe-table';
+ import type { AiWriteApi } from '#/api/ai/write';
+ 
+-import { DocAlert, Page } from '@vben/common-ui';
+-
++import { Page } from '@vben/common-ui';
+ import { ElLoading, ElMessage } from 'element-plus';
+ 
+ import { ACTION_ICON, TableAction, useVbenVxeGrid } from '#/adapter/vxe-table';
+@@ -64,10 +63,7 @@
+ 
+ <template>
+   <Page auto-content-height>
+-    <template #doc>
+-      <DocAlert title="AI 写作助手" url="https://doc.iocoder.cn/ai/write/" />
+-    </template>
+-    <Grid table-title="写作管理列表">
++    <Grid filter-card>
+       <template #actions="{ row }">
+         <TableAction
+           :actions="[
+diff --git a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/edu/analysis/learningPlan/index.vue b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/edu/analysis/learningPlan/index.vue
+--- a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/edu/analysis/learningPlan/index.vue
++++ b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/edu/analysis/learningPlan/index.vue
+@@ -33,6 +33,10 @@
+   await searchStudents();
+ }
+ async function load() { loading.value = true; try { const result = await getLearningPlanPage(query); rows.value = result.list; total.value = result.total; } finally { loading.value = false; } }
++function resetQuery() {
++  Object.assign(query, { pageNo: 1, keyword: '', subjectId: undefined, status: undefined });
++  load();
++}
+ async function open(row?: any) {
+   ++studentVersion; formStudents.value = []; studentError.value = false; candidateCount.value = 0;
+   form.value = row?.id ? await getLearningPlan(row.id) : empty(); visible.value = true;
+@@ -44,6 +48,34 @@
+ async function remove(row: any) { await ElMessageBox.confirm(`确认删除“${row.planTitle}”吗？`, '删除计划', { type: 'warning' }); await deleteLearningPlan(row.id!); await load(); }
+ onMounted(async () => { await load(); subjects.value = await getSubjectOptions(); });
+ </script>
+-<template><Page title="学习计划" description="面向学生制定薄弱学科和知识点任务，逐项跟踪完成进度"><ElCard shadow="never" class="mb-4"><div class="edu-filter-grid"><ElInput v-model="query.keyword" clearable class="w-full" placeholder="计划标题" /><ElSelect v-model="query.subjectId" clearable filterable class="w-full" placeholder="全部授权学科"><ElOption v-for="s in subjects" :key="s.id" :label="s.name" :value="s.id!" /></ElSelect><ElSelect v-model="query.status" clearable class="w-full" placeholder="完成状态"><ElOption label="未开始" :value="0" /><ElOption label="进行中" :value="1" /><ElOption label="已完成" :value="2" /></ElSelect><div class="edu-filter-actions"><ElButton type="primary" @click="query.pageNo=1;load()">查询</ElButton><ElButton type="primary" @click="open()">新增计划</ElButton></div></div></ElCard><ElCard shadow="never"><ElTable v-loading="loading" :data="rows" row-key="id"><ElTableColumn type="expand"><template #default="{row}"><div class="px-10 py-3"><div v-for="item in row.items" :key="item.id" class="mb-2 flex items-center gap-4"><span class="min-w-64">{{ item.itemTitle }}</span><ElInputNumber :model-value="item.completedCount" :min="0" :max="item.expectedCount" size="small" @change="(v) => progress(item, v)" /><span>/ {{ item.expectedCount }}</span></div></div></template></ElTableColumn><ElTableColumn prop="planTitle" label="计划名称" min-width="180" /><ElTableColumn prop="studentName" label="学生" width="120" /><ElTableColumn prop="subjectName" label="目标学科" width="110" /><ElTableColumn label="周期" min-width="190"><template #default="{row}">{{ row.startDate || '-' }} 至 {{ row.endDate || '-' }}</template></ElTableColumn><ElTableColumn label="状态" width="100"><template #default="{row}"><ElTag :type="row.completionStatus === 2 ? 'success' : row.completionStatus === 1 ? 'warning' : 'info'">{{ ['未开始','进行中','已完成'][row.completionStatus] }}</ElTag></template></ElTableColumn><ElTableColumn label="操作" min-width="150"><template #default="{row}"><ElButton link type="primary" @click="open(row)">编辑</ElButton><ElButton link type="danger" @click="remove(row)">删除</ElButton></template></ElTableColumn></ElTable><ElPagination v-model:current-page="query.pageNo" v-model:page-size="query.pageSize" class="mt-4 justify-end" :total="total" layout="total, sizes, prev, pager, next" @change="load" /></ElCard>
++<template>
++  <Page>
++    <ElCard class="admin-list-filter-card mb-3" shadow="never">
++      <form
++        aria-label="查询学习计划"
++        class="admin-list-filter-grid"
++        @submit.prevent="query.pageNo = 1; load()"
++      >
++        <ElInput v-model="query.keyword" clearable placeholder="计划标题" />
++        <ElSelect v-model="query.subjectId" clearable filterable placeholder="全部授权学科">
++          <ElOption v-for="s in subjects" :key="s.id" :label="s.name" :value="s.id!" />
++        </ElSelect>
++        <ElSelect v-model="query.status" clearable placeholder="完成状态">
++          <ElOption label="未开始" :value="0" />
++          <ElOption label="进行中" :value="1" />
++          <ElOption label="已完成" :value="2" />
++        </ElSelect>
++        <div class="admin-list-filter-actions">
++          <ElButton native-type="submit" type="primary">查询</ElButton>
++          <ElButton @click="resetQuery">重置</ElButton>
++        </div>
++      </form>
++    </ElCard>
++    <ElCard shadow="never">
++      <div class="admin-list-toolbar">
++        <ElButton type="primary" @click="open()">新增计划</ElButton>
++      </div>
++      <ElTable v-loading="loading" :data="rows" row-key="id"><ElTableColumn type="expand"><template #default="{row}"><div class="px-10 py-3"><div v-for="item in row.items" :key="item.id" class="mb-2 flex items-center gap-4"><span class="min-w-64">{{ item.itemTitle }}</span><ElInputNumber :model-value="item.completedCount" :min="0" :max="item.expectedCount" size="small" @change="(v) => progress(item, v)" /><span>/ {{ item.expectedCount }}</span></div></div></template></ElTableColumn><ElTableColumn prop="planTitle" label="计划名称" min-width="180" /><ElTableColumn prop="studentName" label="学生" width="120" /><ElTableColumn prop="subjectName" label="目标学科" width="110" /><ElTableColumn label="周期" min-width="190"><template #default="{row}">{{ row.startDate || '-' }} 至 {{ row.endDate || '-' }}</template></ElTableColumn><ElTableColumn label="状态" width="100"><template #default="{row}"><ElTag :type="row.completionStatus === 2 ? 'success' : row.completionStatus === 1 ? 'warning' : 'info'">{{ ['未开始','进行中','已完成'][row.completionStatus] }}</ElTag></template></ElTableColumn><ElTableColumn label="操作" min-width="150"><template #default="{row}"><ElButton link type="primary" @click="open(row)">编辑</ElButton><ElButton link type="danger" @click="remove(row)">删除</ElButton></template></ElTableColumn></ElTable><ElPagination v-model:current-page="query.pageNo" v-model:page-size="query.pageSize" class="mt-4 justify-end" :total="total" layout="total, sizes, prev, pager, next" @change="load" /></ElCard>
+   <ElDialog v-model="visible" :title="form.id ? '编辑学习计划' : '新增学习计划'" width="760px"><ElForm :model="form" label-width="90px"><div class="grid grid-cols-2 gap-x-4"><ElFormItem label="学生"><ElSelect v-model="form.studentId" :disabled="!form.targetSubjectId || !!form.id" filterable remote :remote-method="searchStudents" :loading="studentLoading" class="w-full" placeholder="先选择目标学科，再搜索学生" @visible-change="(shown) => shown && !form.id && searchStudents()"><ElOption v-for="s in formStudents" :key="s.id" :label="`${s.name} · ${s.studentNo}`" :value="s.id!" /></ElSelect></ElFormItem><ElFormItem label="目标学科"><ElSelect v-model="form.targetSubjectId" filterable class="w-full" @change="changeSubject"><ElOption v-for="s in subjects" :key="s.id" :label="s.name" :value="s.id!" /></ElSelect></ElFormItem></div><p v-if="studentError" class="mb-3 text-destructive">候选学生加载失败 <ElButton link @click="searchStudents()">重试</ElButton></p><p v-else-if="candidateCount > 20" class="mb-3">共 {{ candidateCount }} 名候选人，显示前 20 名；请输入姓名或学号缩小范围。</p><ElFormItem label="计划标题"><ElInput v-model="form.planTitle" /></ElFormItem><ElFormItem label="日期范围"><ElDatePicker v-model="form.startDate" type="date" value-format="YYYY-MM-DD" /><span class="mx-2">至</span><ElDatePicker v-model="form.endDate" type="date" value-format="YYYY-MM-DD" /></ElFormItem><ElFormItem label="计划说明"><ElInput v-model="form.planContent" type="textarea" :rows="3" /></ElFormItem><ElFormItem label="任务明细"><div class="w-full"><div v-for="(item,index) in form.items" :key="index" class="mb-2 flex gap-2"><ElInput v-model="item.itemTitle" placeholder="任务，例如完成一元二次方程练习" /><ElInputNumber v-model="item.expectedCount" :min="1" /><ElButton link type="danger" @click="form.items.splice(index,1)">删除</ElButton></div><ElButton link type="primary" @click="addItem">+ 添加任务</ElButton></div></ElFormItem></ElForm><template #footer><ElButton @click="visible=false">取消</ElButton><ElButton type="primary" :loading="saving" @click="submit">保存</ElButton></template></ElDialog>
+-</Page></template>
++  </Page>
++</template>
+diff --git a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/edu/components/ExtendedResourcePage.vue b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/edu/components/ExtendedResourcePage.vue
+--- a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/edu/components/ExtendedResourcePage.vue
++++ b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/edu/components/ExtendedResourcePage.vue
+@@ -8,7 +8,7 @@
+   getStudentOptions, getTeacherOptions, saveExtendedResource,
+ } from '#/api/education';
+ 
+-const props = defineProps<{ resource: string; title: string; description?: string }>();
++const props = defineProps<{ resource: string; title: string }>();
+ type OptionSource = 'class' | 'discipline' | 'grade' | 'student' | 'teacher';
+ type Field = { key: string; label: string; required?: boolean; type?: 'date'|'datetime'|'number'|'select'|'textarea'; options?: {label:string;value:number}[]; source?: OptionSource };
+ const statusOptions = [{label:'启用/正常',value:0},{label:'已发布/通过',value:1},{label:'完成/关闭',value:2},{label:'取消/驳回',value:3}];
+@@ -63,8 +63,26 @@
+ async function remove(row:Record<string,any>) { await ElMessageBox.confirm(`确定删除“${row.record_title || row.training_title || row.incident_title || row.scale_name || row.title || row.id}”吗？`,'删除确认',{type:'warning'}); await deleteExtendedResource(props.resource,row.id); ElMessage.success('删除成功'); await load(); }
+ onMounted(async () => { await Promise.all([load(), loadFormOptions()]); });
+ </script>
+-<template><Page :title="title" :description="description || `${title}的数据已接入后端真实业务表，并执行租户及人员范围隔离`">
+-  <ElCard shadow="never" class="mb-4"><div class="flex gap-3"><ElInput v-model="query.keyword" clearable class="!w-72" :placeholder="`搜索${title}`" @keyup.enter="query.pageNo = 1; load()"/><ElButton type="primary" @click="query.pageNo = 1; load()">查询</ElButton><ElButton @click="reset">重置</ElButton><ElButton v-if="canCreate" type="success" @click="openForm()">新增</ElButton></div></ElCard>
+-  <ElCard shadow="never"><ElTable v-if="rows.length" v-loading="loading" :data="rows" stripe><ElTableColumn v-for="key in columns" :key="key" :prop="key" :label="label(key)" min-width="130" show-overflow-tooltip><template #default="{row}"><ElTag v-if="key.endsWith('status')" type="info">{{ value(row,key) }}</ElTag><span v-else>{{ value(row,key) }}</span></template></ElTableColumn><ElTableColumn v-if="canUpdate || canDelete" fixed="right" label="操作" min-width="160"><template #default="{row}"><ElButton v-if="canUpdate" link type="primary" @click="openForm(row)">编辑</ElButton><ElButton v-if="canDelete" link type="danger" @click="remove(row)">删除</ElButton></template></ElTableColumn></ElTable><ElEmpty v-else v-loading="loading" description="暂无数据，可通过对应业务流程创建记录"/><ElPagination v-model:current-page="query.pageNo" v-model:page-size="query.pageSize" class="mt-4 justify-end" :total="total" layout="total, sizes, prev, pager, next" @change="load"/></ElCard>
++<template>
++  <Page>
++    <ElCard class="admin-list-filter-card mb-3" shadow="never">
++      <form
++        :aria-label="`查询${title}`"
++        class="admin-list-filter-grid"
++        @submit.prevent="query.pageNo = 1; load()"
++      >
++        <ElInput v-model="query.keyword" clearable :placeholder="`搜索${title}`" />
++        <div class="admin-list-filter-actions">
++          <ElButton native-type="submit" type="primary">查询</ElButton>
++          <ElButton @click="reset">重置</ElButton>
++        </div>
++      </form>
++    </ElCard>
++    <ElCard shadow="never">
++      <div v-if="canCreate" class="admin-list-toolbar">
++        <ElButton type="primary" @click="openForm()">新增</ElButton>
++      </div>
++      <ElTable v-if="rows.length" v-loading="loading" :data="rows" stripe><ElTableColumn v-for="key in columns" :key="key" :prop="key" :label="label(key)" min-width="130" show-overflow-tooltip><template #default="{row}"><ElTag v-if="key.endsWith('status')" type="info">{{ value(row,key) }}</ElTag><span v-else>{{ value(row,key) }}</span></template></ElTableColumn><ElTableColumn v-if="canUpdate || canDelete" fixed="right" label="操作" min-width="160"><template #default="{row}"><ElButton v-if="canUpdate" link type="primary" @click="openForm(row)">编辑</ElButton><ElButton v-if="canDelete" link type="danger" @click="remove(row)">删除</ElButton></template></ElTableColumn></ElTable><ElEmpty v-else v-loading="loading" description="暂无数据，可通过对应业务流程创建记录"/><ElPagination v-model:current-page="query.pageNo" v-model:page-size="query.pageSize" class="mt-4 justify-end" :total="total" layout="total, sizes, prev, pager, next" @change="load"/></ElCard>
+   <ElDialog v-model="dialogVisible" :title="`${editingId ? '编辑' : '新增'}${title}`" width="680px"><ElForm label-width="110px"><ElFormItem v-for="field in fields" :key="field.key" :label="field.label" :required="field.required"><ElInputNumber v-if="field.type==='number'" v-model="form[field.key]" class="!w-full" :min="0"/><ElDatePicker v-else-if="field.type==='date' || field.type==='datetime'" v-model="form[field.key]" class="!w-full" :type="field.type==='date'?'date':'datetime'" :value-format="field.type==='date'?'YYYY-MM-DD':'YYYY-MM-DD HH:mm:ss'"/><ElSelect v-else-if="field.type==='select'" v-model="form[field.key]" class="!w-full" clearable filterable><ElOption v-for="option in optionsFor(field)" :key="option.value" :label="option.label" :value="option.value"/></ElSelect><ElInput v-else v-model="form[field.key]" :type="field.type==='textarea'?'textarea':'text'" :rows="field.type==='textarea'?3:undefined"/></ElFormItem></ElForm><template #footer><ElButton @click="dialogVisible=false">取消</ElButton><ElButton type="primary" :loading="saving" @click="submit">保存</ElButton></template></ElDialog>
+-</Page></template>
++  </Page>
++</template>
+diff --git a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/edu/psych/assessment/index.vue b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/edu/psych/assessment/index.vue
+--- a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/edu/psych/assessment/index.vue
++++ b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/edu/psych/assessment/index.vue
+@@ -81,18 +81,29 @@
+ 
+ <template>
+   <Page auto-content-height>
+-    <div class="flex h-full flex-col gap-4 overflow-auto">
++    <div class="admin-list-layout admin-list-layout-scroll overflow-auto">
+       <ElAlert title="测评结果为校内筛查信息，不是医学诊断。中高风险结果会按量表确定性规则进入人工预警流程。" type="warning" :closable="false" show-icon />
+-      <ElCard shadow="never"><div class="flex flex-wrap gap-3">
+-        <ElSelect v-model="query.studentId" clearable filterable class="!w-52" placeholder="全部学生"><ElOption v-for="item in students" :key="item.id" :label="`${item.name}（${item.studentNo}）`" :value="item.id!" /></ElSelect>
+-        <ElSelect v-model="query.scaleId" clearable filterable class="!w-52" placeholder="全部量表"><ElOption v-for="item in scales" :key="item.id" :label="item.name" :value="item.id!" /></ElSelect>
+-        <ElSelect v-model="query.riskLevel" clearable class="!w-32" placeholder="风险等级"><ElOption v-for="(label, value) in riskText" :key="value" :label="label" :value="Number(value)" /></ElSelect>
+-        <ElSelect v-model="query.warningFlag" clearable class="!w-32" placeholder="预警状态"><ElOption label="已预警" :value="true" /><ElOption label="未预警" :value="false" /></ElSelect>
+-        <ElButton type="primary" @click="load">查询</ElButton><ElButton @click="resetQuery">重置</ElButton>
+-        <ElButton v-if="hasAccessByCodes(['edu:psych:assessment:submit'])" class="ml-auto" type="primary" @click="openStart">发起测评</ElButton>
+-      </div></ElCard>
+-      <ElCard shadow="never" class="flex-1">
+-        <template #header><div class="flex justify-between"><b>测评记录</b><ElTag effect="plain">{{ total }} 次</ElTag></div></template>
++      <ElCard class="admin-list-filter-card" shadow="never">
++        <form
++          aria-label="查询测评记录"
++          class="admin-list-filter-grid"
++          @submit.prevent="query.pageNo = 1; load()"
++        >
++          <ElSelect v-model="query.studentId" clearable filterable placeholder="全部学生"><ElOption v-for="item in students" :key="item.id" :label="`${item.name}（${item.studentNo}）`" :value="item.id!" /></ElSelect>
++          <ElSelect v-model="query.scaleId" clearable filterable placeholder="全部量表"><ElOption v-for="item in scales" :key="item.id" :label="item.name" :value="item.id!" /></ElSelect>
++          <ElSelect v-model="query.riskLevel" clearable placeholder="风险等级"><ElOption v-for="(label, value) in riskText" :key="value" :label="label" :value="Number(value)" /></ElSelect>
++          <ElSelect v-model="query.warningFlag" clearable placeholder="预警状态"><ElOption label="已预警" :value="true" /><ElOption label="未预警" :value="false" /></ElSelect>
++          <div class="admin-list-filter-actions">
++            <ElButton native-type="submit" type="primary">查询</ElButton>
++            <ElButton @click="resetQuery">重置</ElButton>
++          </div>
++        </form>
++      </ElCard>
++      <ElCard shadow="never" class="admin-list-results">
++        <div class="admin-list-toolbar">
++          <ElTag effect="plain">{{ total }} 次</ElTag>
++          <ElButton v-if="hasAccessByCodes(['edu:psych:assessment:submit'])" type="primary" @click="openStart">发起测评</ElButton>
++        </div>
+         <ElEmpty v-if="!loading && !rows.length" description="暂无授权范围内的测评记录" />
+         <ElTable v-else v-loading="loading" :data="rows">
+           <ElTableColumn prop="assessmentNo" label="测评单号" min-width="190" />
+diff --git a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/edu/psych/guidance/index.vue b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/edu/psych/guidance/index.vue
+--- a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/edu/psych/guidance/index.vue
++++ b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/edu/psych/guidance/index.vue
+@@ -170,25 +170,34 @@
+ 
+ <template>
+   <Page auto-content-height>
+-    <div class="flex h-full flex-col gap-4 overflow-auto">
++    <div class="admin-list-layout admin-list-layout-scroll overflow-auto">
+       <ElAlert
+         title="心理指导内容必须经过人工审核后才能发布；仅已审核且在线的版本会进入 Agent V2 RAG。系统不会将草稿、驳回内容或第一版 Agent 作为回答来源。"
+         type="warning" :closable="false" show-icon
+       />
+-      <ElCard shadow="never">
+-        <div class="flex flex-wrap items-center gap-3">
+-          <ElInput v-model="query.keyword" clearable class="!w-56" placeholder="标题、摘要或关键词" @keyup.enter="load" />
+-          <ElSelect v-model="query.topicCategory" clearable class="!w-36" placeholder="主题分类"><ElOption v-for="item in topicOptions" :key="item" :label="item" :value="item" /></ElSelect>
+-          <ElSelect v-model="query.targetStage" clearable class="!w-32" placeholder="目标学段"><ElOption v-for="(label, value) in stageText" :key="value" :label="label" :value="Number(value)" /></ElSelect>
+-          <ElSelect v-model="query.auditStatus" clearable class="!w-32" placeholder="审核状态"><ElOption v-for="(label, value) in auditText" :key="value" :label="label" :value="Number(value)" /></ElSelect>
+-          <ElSelect v-model="query.publishStatus" clearable class="!w-32" placeholder="发布状态"><ElOption v-for="(label, value) in publishText" :key="value" :label="label" :value="Number(value)" /></ElSelect>
+-          <ElButton type="primary" @click="load">查询</ElButton><ElButton @click="resetQuery">重置</ElButton>
+-          <ElButton v-if="hasAccessByCodes(['edu:psych:guidance-content:create'])" class="ml-auto" type="primary" @click="openForm()">新增内容</ElButton>
++      <ElCard class="admin-list-filter-card" shadow="never">
++        <form
++          aria-label="查询心理引导"
++          class="admin-list-filter-grid"
++          @submit.prevent="query.pageNo = 1; load()"
++        >
++          <ElInput v-model="query.keyword" clearable placeholder="标题、摘要或关键词" />
++          <ElSelect v-model="query.topicCategory" clearable placeholder="主题分类"><ElOption v-for="item in topicOptions" :key="item" :label="item" :value="item" /></ElSelect>
++          <ElSelect v-model="query.targetStage" clearable placeholder="目标学段"><ElOption v-for="(label, value) in stageText" :key="value" :label="label" :value="Number(value)" /></ElSelect>
++          <ElSelect v-model="query.auditStatus" clearable placeholder="审核状态"><ElOption v-for="(label, value) in auditText" :key="value" :label="label" :value="Number(value)" /></ElSelect>
++          <ElSelect v-model="query.publishStatus" clearable placeholder="发布状态"><ElOption v-for="(label, value) in publishText" :key="value" :label="label" :value="Number(value)" /></ElSelect>
++          <div class="admin-list-filter-actions">
++            <ElButton native-type="submit" type="primary">查询</ElButton>
++            <ElButton @click="resetQuery">重置</ElButton>
++          </div>
++        </form>
++      </ElCard>
++
++      <ElCard shadow="never" class="admin-list-results">
++        <div class="admin-list-toolbar">
++          <ElTag effect="plain">{{ total }} 篇</ElTag>
++          <ElButton v-if="hasAccessByCodes(['edu:psych:guidance-content:create'])" type="primary" @click="openForm()">新增内容</ElButton>
+         </div>
+-      </ElCard>
+-
+-      <ElCard shadow="never" class="flex-1">
+-        <template #header><div class="flex justify-between"><b>心理指导内容</b><ElTag effect="plain">{{ total }} 篇</ElTag></div></template>
+         <ElEmpty v-if="!loading && !rows.length" description="暂无心理指导内容" />
+         <ElTable v-else v-loading="loading" :data="rows">
+           <ElTableColumn label="内容" min-width="280"><template #default="{ row }"><div class="font-medium">{{ row.title }}</div><div class="mt-1 line-clamp-2 text-xs text-gray-400">{{ row.summary }}</div></template></ElTableColumn>
+diff --git a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/edu/psych/scale/index.vue b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/edu/psych/scale/index.vue
+--- a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/edu/psych/scale/index.vue
++++ b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/edu/psych/scale/index.vue
+@@ -175,21 +175,30 @@
+ 
+ <template>
+   <Page auto-content-height>
+-    <div class="flex h-full flex-col gap-4 overflow-auto">
++    <div class="admin-list-layout admin-list-layout-scroll overflow-auto">
+       <ElAlert title="量表仅用于校内心理状态筛查，不构成医学诊断；计分、风险分级和预警由服务端规则确定，Agent V2 只做解释与辅助建议。" type="warning" :closable="false" show-icon />
+-      <ElCard shadow="never">
+-        <div class="flex flex-wrap items-center gap-3">
+-          <ElInput v-model="query.keyword" clearable class="!w-56" placeholder="量表名称或编码" @keyup.enter="loadData" />
+-          <ElSelect v-model="query.scaleType" clearable class="!w-36" placeholder="量表类型"><ElOption v-for="(label, value) in scaleTypeText" :key="value" :label="label" :value="Number(value)" /></ElSelect>
+-          <ElSelect v-model="query.applicableStage" clearable class="!w-32" placeholder="适用学段"><ElOption v-for="(label, value) in stageText" :key="value" :label="label" :value="Number(value)" /></ElSelect>
+-          <ElSelect v-model="query.status" clearable class="!w-32" placeholder="全部状态"><ElOption label="启用" :value="0" /><ElOption label="停用" :value="1" /></ElSelect>
+-          <ElButton type="primary" @click="loadData">查询</ElButton><ElButton @click="resetQuery">重置</ElButton>
+-          <ElButton v-if="hasAccessByCodes(['edu:psych:scale:create'])" class="ml-auto" type="primary" @click="openForm()">新增量表</ElButton>
++      <ElCard class="admin-list-filter-card" shadow="never">
++        <form
++          aria-label="查询量表"
++          class="admin-list-filter-grid"
++          @submit.prevent="query.pageNo = 1; loadData()"
++        >
++          <ElInput v-model="query.keyword" clearable placeholder="量表名称或编码" />
++          <ElSelect v-model="query.scaleType" clearable placeholder="量表类型"><ElOption v-for="(label, value) in scaleTypeText" :key="value" :label="label" :value="Number(value)" /></ElSelect>
++          <ElSelect v-model="query.applicableStage" clearable placeholder="适用学段"><ElOption v-for="(label, value) in stageText" :key="value" :label="label" :value="Number(value)" /></ElSelect>
++          <ElSelect v-model="query.status" clearable placeholder="全部状态"><ElOption label="启用" :value="0" /><ElOption label="停用" :value="1" /></ElSelect>
++          <div class="admin-list-filter-actions">
++            <ElButton native-type="submit" type="primary">查询</ElButton>
++            <ElButton @click="resetQuery">重置</ElButton>
++          </div>
++        </form>
++      </ElCard>
++
++      <ElCard shadow="never" class="admin-list-results">
++        <div class="admin-list-toolbar">
++          <ElTag effect="plain">{{ total }} 份</ElTag>
++          <ElButton v-if="hasAccessByCodes(['edu:psych:scale:create'])" type="primary" @click="openForm()">新增量表</ElButton>
+         </div>
+-      </ElCard>
+-
+-      <ElCard shadow="never" class="flex-1">
+-        <template #header><div class="flex items-center justify-between"><span class="font-semibold">心理量表</span><ElTag effect="plain">{{ total }} 份</ElTag></div></template>
+         <ElEmpty v-if="!loading && !rows.length" description="暂无心理量表" />
+         <ElTable v-else v-loading="loading" :data="rows">
+           <ElTableColumn prop="name" label="量表名称" min-width="200"><template #default="{ row }"><div class="font-medium">{{ row.name }}</div><div class="text-xs text-gray-400">{{ row.code }}</div></template></ElTableColumn>
+diff --git a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/edu/studentDevelopment/components/GrowthRecordPage.vue b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/edu/studentDevelopment/components/GrowthRecordPage.vue
+--- a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/edu/studentDevelopment/components/GrowthRecordPage.vue
++++ b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/edu/studentDevelopment/components/GrowthRecordPage.vue
+@@ -154,27 +154,34 @@
+ 
+ <template>
+   <Page auto-content-height>
+-    <div class="flex h-full flex-col gap-4 overflow-auto">
+-      <ElAlert :title="description" type="info" :closable="false" show-icon />
+-      <ElCard shadow="never">
+-        <div class="flex flex-wrap items-center gap-3">
+-          <ElInput v-model="query.keyword" clearable class="!w-56" placeholder="标题、内容或组织单位" @keyup.enter="load" />
+-          <ElSelect v-model="query.studentId" clearable filterable class="!w-56" placeholder="学生">
+-            <ElOption v-for="item in students" :key="item.id" :label="`${item.name}（${item.studentNo}）`" :value="item.id!" />
++    <div class="admin-list-layout admin-list-layout-scroll overflow-auto">
++      <ElCard class="admin-list-filter-card" shadow="never">
++        <form
++          aria-label="查询记录"
++          class="admin-list-filter-grid"
++          @submit.prevent="query.pageNo = 1; load()"
++        >
++          <ElInput v-model="query.keyword" clearable placeholder="标题、内容或组织单位" />
++          <ElSelect v-model="query.studentId" clearable filterable placeholder="学生">
++          <ElOption v-for="item in students" :key="item.id" :label="`${item.name}（${item.studentNo}）`" :value="item.id!" />
+           </ElSelect>
+-          <ElSelect v-if="section === 'growth'" v-model="query.recordType" clearable class="!w-36" placeholder="记录类型">
+-            <ElOption v-for="item in growthTypeOptions" :key="item.value" :label="item.label" :value="item.value" />
++          <ElSelect v-if="section === 'growth'" v-model="query.recordType" clearable placeholder="记录类型">
++          <ElOption v-for="item in growthTypeOptions" :key="item.value" :label="item.label" :value="item.value" />
+           </ElSelect>
+-          <ElSelect v-model="query.reviewStatus" clearable class="!w-32" placeholder="审核状态">
+-            <ElOption v-for="(label, value) in reviewText" :key="value" :label="label" :value="Number(value)" />
++          <ElSelect v-model="query.reviewStatus" clearable placeholder="审核状态">
++          <ElOption v-for="(label, value) in reviewText" :key="value" :label="label" :value="Number(value)" />
+           </ElSelect>
+-          <ElButton type="primary" @click="query.pageNo = 1; load()">查询</ElButton>
+-          <ElButton @click="resetQuery">重置</ElButton>
+-          <ElButton v-if="canCreate" type="success" @click="openForm()">新增{{ title }}</ElButton>
++          <div class="admin-list-filter-actions">
++            <ElButton native-type="submit" type="primary">查询</ElButton>
++            <ElButton @click="resetQuery">重置</ElButton>
++          </div>
++        </form>
++      </ElCard>
++
++      <ElCard class="admin-list-results" shadow="never">
++        <div v-if="canCreate" class="admin-list-toolbar">
++          <ElButton type="primary" @click="openForm()">新增{{ title }}</ElButton>
+         </div>
+-      </ElCard>
+-
+-      <ElCard class="min-h-0 flex-1" shadow="never">
+         <ElTable v-loading="loading" :data="rows" stripe>
+           <ElTableColumn prop="studentName" label="学生" min-width="120">
+             <template #default="{ row }"><div>{{ row.studentName }}</div><div class="text-xs text-gray-400">{{ row.studentNo }}</div></template>
+@@ -205,7 +212,8 @@
+     </div>
+ 
+     <ElDialog v-model="formVisible" :title="formTitle" width="760px" top="4vh">
+-      <ElForm ref="formRef" :model="form" :rules="rules" label-width="110px">
++      <ElAlert class="mb-3" :title="description" type="info" :closable="false" show-icon />
++        <ElForm ref="formRef" :model="form" :rules="rules" label-width="110px">
+         <div class="grid grid-cols-2 gap-x-4">
+           <ElFormItem label="学生" prop="studentId"><ElSelect v-model="form.studentId" filterable class="w-full"><ElOption v-for="item in students" :key="item.id" :label="`${item.name}（${item.studentNo}）`" :value="item.id!" /></ElSelect></ElFormItem>
+           <ElFormItem label="学年"><ElSelect v-model="form.schoolYearId" clearable class="w-full"><ElOption v-for="item in years" :key="item.id" :label="item.name" :value="item.id!" /></ElSelect></ElFormItem>
+diff --git a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/edu/studentDevelopment/disciplineRecord/index.vue b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/edu/studentDevelopment/disciplineRecord/index.vue
+--- a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/edu/studentDevelopment/disciplineRecord/index.vue
++++ b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/edu/studentDevelopment/disciplineRecord/index.vue
+@@ -7,7 +7,7 @@
+ import { Page } from '@vben/common-ui';
+ import { formatDateTime } from '@vben/utils';
+ import {
+-  ElAlert, ElButton, ElCard, ElDatePicker, ElDescriptions, ElDescriptionsItem,
++  ElButton, ElCard, ElDatePicker, ElDescriptions, ElDescriptionsItem,
+   ElDialog, ElForm, ElFormItem, ElInput, ElMessage, ElMessageBox, ElOption,
+   ElPagination, ElSelect, ElSwitch, ElTable, ElTableColumn, ElTag,
+ } from 'element-plus';
+@@ -143,22 +143,30 @@
+ 
+ <template>
+   <Page auto-content-height>
+-    <div class="flex h-full flex-col gap-4 overflow-auto">
+-      <ElAlert title="违纪档案执行草稿、审核、归档状态机；学生数据范围由后端统一校验，前端权限仅控制操作入口。" type="info" :closable="false" show-icon />
+-      <ElCard shadow="never">
+-        <div class="flex flex-wrap items-center gap-3">
+-          <ElInput v-model="query.keyword" clearable class="!w-56" placeholder="编号、标题或事件内容" @keyup.enter="load" />
+-          <ElSelect v-model="query.studentId" clearable filterable class="!w-56" placeholder="学生">
+-            <ElOption v-for="item in students" :key="item.id" :label="`${item.name}（${item.studentNo}）`" :value="item.id!" />
++    <div class="admin-list-layout admin-list-layout-scroll overflow-auto">
++      <ElCard class="admin-list-filter-card" shadow="never">
++        <form
++          aria-label="查询违纪档案"
++          class="admin-list-filter-grid"
++          @submit.prevent="query.pageNo = 1; load()"
++        >
++          <ElInput v-model="query.keyword" clearable placeholder="编号、标题或事件内容" />
++          <ElSelect v-model="query.studentId" clearable filterable placeholder="学生">
++          <ElOption v-for="item in students" :key="item.id" :label="`${item.name}（${item.studentNo}）`" :value="item.id!" />
+           </ElSelect>
+-          <ElSelect v-model="query.disciplineType" clearable class="!w-32" placeholder="违纪类型"><ElOption v-for="(label, value) in typeText" :key="value" :label="label" :value="Number(value)" /></ElSelect>
+-          <ElSelect v-model="query.disciplineLevel" clearable class="!w-32" placeholder="严重程度"><ElOption v-for="(label, value) in levelText" :key="value" :label="label" :value="Number(value)" /></ElSelect>
+-          <ElSelect v-model="query.reviewStatus" clearable class="!w-32" placeholder="审核状态"><ElOption v-for="(label, value) in statusText" :key="value" :label="label" :value="Number(value)" /></ElSelect>
+-          <ElButton type="primary" @click="query.pageNo = 1; load()">查询</ElButton><ElButton @click="resetQuery">重置</ElButton>
+-          <ElButton v-if="canCreate" type="success" @click="openForm()">新增档案</ElButton>
++          <ElSelect v-model="query.disciplineType" clearable placeholder="违纪类型"><ElOption v-for="(label, value) in typeText" :key="value" :label="label" :value="Number(value)" /></ElSelect>
++          <ElSelect v-model="query.disciplineLevel" clearable placeholder="严重程度"><ElOption v-for="(label, value) in levelText" :key="value" :label="label" :value="Number(value)" /></ElSelect>
++          <ElSelect v-model="query.reviewStatus" clearable placeholder="审核状态"><ElOption v-for="(label, value) in statusText" :key="value" :label="label" :value="Number(value)" /></ElSelect>
++          <div class="admin-list-filter-actions">
++            <ElButton native-type="submit" type="primary">查询</ElButton>
++            <ElButton @click="resetQuery">重置</ElButton>
++          </div>
++        </form>
++      </ElCard>
++      <ElCard class="admin-list-results" shadow="never">
++        <div v-if="canCreate" class="admin-list-toolbar">
++          <ElButton type="primary" @click="openForm()">新增档案</ElButton>
+         </div>
+-      </ElCard>
+-      <ElCard class="min-h-0 flex-1" shadow="never">
+         <ElTable v-loading="loading" :data="rows" stripe>
+           <ElTableColumn prop="recordNo" label="档案编号" min-width="165" />
+           <ElTableColumn prop="studentName" label="学生" min-width="120"><template #default="{ row }"><div>{{ row.studentName }}</div><div class="text-xs text-gray-400">{{ row.studentNo }}</div></template></ElTableColumn>
+diff --git a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/edu/studentDevelopment/disciplineRectification/index.vue b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/edu/studentDevelopment/disciplineRectification/index.vue
+--- a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/edu/studentDevelopment/disciplineRectification/index.vue
++++ b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/edu/studentDevelopment/disciplineRectification/index.vue
+@@ -125,18 +125,27 @@
+ 
+ <template>
+   <Page auto-content-height>
+-    <div class="flex h-full flex-col gap-4 overflow-auto">
+-      <ElAlert title="整改记录只能关联已审核通过且要求整改的违纪档案；查询、详情和审核均复用同一学生数据范围。" type="info" :closable="false" show-icon />
+-      <ElCard shadow="never">
+-        <div class="flex flex-wrap items-center gap-3">
+-          <ElInput v-model="query.keyword" clearable class="!w-56" placeholder="档案编号、事件或整改内容" @keyup.enter="load" />
+-          <ElSelect v-model="query.recordId" clearable filterable class="!w-72" placeholder="关联违纪档案"><ElOption v-for="item in records" :key="item.id" :label="`${item.recordNo} · ${item.studentName} · ${item.incidentTitle}`" :value="item.id!" /></ElSelect>
+-          <ElSelect v-model="query.status" clearable class="!w-32" placeholder="审核状态"><ElOption v-for="(label, value) in statusText" :key="value" :label="label" :value="Number(value)" /></ElSelect>
+-          <ElButton type="primary" @click="query.pageNo = 1; load()">查询</ElButton><ElButton @click="resetQuery">重置</ElButton>
+-          <ElButton v-if="canCreate" type="success" @click="openForm()">新增整改</ElButton>
++    <div class="admin-list-layout admin-list-layout-scroll overflow-auto">
++      <ElAlert title="整改记录只能关联已审核通过且要求整改的违纪档案。" type="info" :closable="false" show-icon />
++      <ElCard class="admin-list-filter-card" shadow="never">
++        <form
++          aria-label="查询整改记录"
++          class="admin-list-filter-grid"
++          @submit.prevent="query.pageNo = 1; load()"
++        >
++          <ElInput v-model="query.keyword" clearable placeholder="档案编号、事件或整改内容" />
++          <ElSelect v-model="query.recordId" clearable filterable placeholder="关联违纪档案"><ElOption v-for="item in records" :key="item.id" :label="`${item.recordNo} · ${item.studentName} · ${item.incidentTitle}`" :value="item.id!" /></ElSelect>
++          <ElSelect v-model="query.status" clearable placeholder="审核状态"><ElOption v-for="(label, value) in statusText" :key="value" :label="label" :value="Number(value)" /></ElSelect>
++          <div class="admin-list-filter-actions">
++            <ElButton native-type="submit" type="primary">查询</ElButton>
++            <ElButton @click="resetQuery">重置</ElButton>
++          </div>
++        </form>
++      </ElCard>
++      <ElCard class="admin-list-results" shadow="never">
++        <div v-if="canCreate" class="admin-list-toolbar">
++          <ElButton type="primary" @click="openForm()">新增整改</ElButton>
+         </div>
+-      </ElCard>
+-      <ElCard class="min-h-0 flex-1" shadow="never">
+         <ElTable v-loading="loading" :data="rows" stripe>
+           <ElTableColumn prop="recordNo" label="档案编号" min-width="165" />
+           <ElTableColumn prop="studentName" label="学生" min-width="120"><template #default="{ row }"><div>{{ row.studentName }}</div><div class="text-xs text-gray-400">{{ row.studentNo }}</div></template></ElTableColumn>
+diff --git a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/edu/studentDevelopment/qualityEvaluation/index.vue b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/edu/studentDevelopment/qualityEvaluation/index.vue
+--- a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/edu/studentDevelopment/qualityEvaluation/index.vue
++++ b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/edu/studentDevelopment/qualityEvaluation/index.vue
+@@ -131,20 +131,29 @@
+ 
+ <template>
+   <Page auto-content-height>
+-    <div class="flex h-full flex-col gap-4 overflow-auto">
++    <div class="admin-list-layout admin-list-layout-scroll overflow-auto">
+       <ElAlert title="综合素质评价采用德、智、体、美、劳五维评分，后端统一计算总分与等级；草稿必须经人工审核确认后才对学生和家长展示。" type="info" :closable="false" show-icon />
+-      <ElCard shadow="never">
+-        <div class="flex flex-wrap items-center gap-3">
+-          <ElInput v-model="query.keyword" clearable class="!w-52" placeholder="评价名称或内容" @keyup.enter="load" />
+-          <ElSelect v-model="query.studentId" clearable filterable class="!w-56" placeholder="学生"><ElOption v-for="item in students" :key="item.id" :label="`${item.name}（${item.studentNo}）`" :value="item.id!" /></ElSelect>
+-          <ElSelect v-model="query.schoolYearId" clearable class="!w-40" placeholder="学年"><ElOption v-for="item in years" :key="item.id" :label="item.name" :value="item.id!" /></ElSelect>
+-          <ElSelect v-model="query.evaluationType" clearable class="!w-40" placeholder="评价类型"><ElOption v-for="(label, value) in typeText" :key="value" :label="label" :value="Number(value)" /></ElSelect>
+-          <ElSelect v-model="query.status" clearable class="!w-32" placeholder="状态"><ElOption v-for="(label, value) in statusText" :key="value" :label="label" :value="Number(value)" /></ElSelect>
+-          <ElButton type="primary" @click="query.pageNo = 1; load()">查询</ElButton><ElButton @click="resetQuery">重置</ElButton>
+-          <ElButton v-if="canCreate" type="success" @click="openForm()">新增评价</ElButton>
++      <ElCard class="admin-list-filter-card" shadow="never">
++        <form
++          aria-label="查询评价记录"
++          class="admin-list-filter-grid"
++          @submit.prevent="query.pageNo = 1; load()"
++        >
++          <ElInput v-model="query.keyword" clearable placeholder="评价名称或内容" />
++          <ElSelect v-model="query.studentId" clearable filterable placeholder="学生"><ElOption v-for="item in students" :key="item.id" :label="`${item.name}（${item.studentNo}）`" :value="item.id!" /></ElSelect>
++          <ElSelect v-model="query.schoolYearId" clearable placeholder="学年"><ElOption v-for="item in years" :key="item.id" :label="item.name" :value="item.id!" /></ElSelect>
++          <ElSelect v-model="query.evaluationType" clearable placeholder="评价类型"><ElOption v-for="(label, value) in typeText" :key="value" :label="label" :value="Number(value)" /></ElSelect>
++          <ElSelect v-model="query.status" clearable placeholder="状态"><ElOption v-for="(label, value) in statusText" :key="value" :label="label" :value="Number(value)" /></ElSelect>
++          <div class="admin-list-filter-actions">
++            <ElButton native-type="submit" type="primary">查询</ElButton>
++            <ElButton @click="resetQuery">重置</ElButton>
++          </div>
++        </form>
++      </ElCard>
++      <ElCard class="admin-list-results" shadow="never">
++        <div v-if="canCreate" class="admin-list-toolbar">
++          <ElButton type="primary" @click="openForm()">新增评价</ElButton>
+         </div>
+-      </ElCard>
+-      <ElCard class="min-h-0 flex-1" shadow="never">
+         <ElTable v-loading="loading" :data="rows" stripe>
+           <ElTableColumn prop="studentName" label="学生" min-width="120"><template #default="{ row }"><div>{{ row.studentName }}</div><div class="text-xs text-gray-400">{{ row.studentNo }}</div></template></ElTableColumn>
+           <ElTableColumn prop="evaluationName" label="评价名称" min-width="180" show-overflow-tooltip />
+diff --git a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/education/_shared/crud-page.vue b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/education/_shared/crud-page.vue
+--- a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/education/_shared/crud-page.vue
++++ b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/education/_shared/crud-page.vue
+@@ -94,8 +94,9 @@
+ 
+ <template>
+   <Page auto-content-height>
++    <slot name="modals"></slot>
+     <FormModal @success="handleRefresh" />
+-    <Grid :table-title="config.tableTitle">
++    <Grid filter-card>
+       <template #toolbar-tools>
+         <TableAction
+           :actions="[
+diff --git a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/education/homework/index.vue b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/education/homework/index.vue
+--- a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/education/homework/index.vue
++++ b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/education/homework/index.vue
+@@ -166,7 +166,7 @@
+   <Page auto-content-height>
+     <FormModal @success="refresh" />
+     <SubmissionsModal @success="refresh" />
+-    <Grid table-title="作业管理">
++    <Grid filter-card>
+       <template #toolbar-tools>
+         <ElButton type="primary" @click="openCreate">新建作业</ElButton>
+       </template>
+diff --git a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/education/score/index.vue b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/education/score/index.vue
+--- a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/education/score/index.vue
++++ b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/education/score/index.vue
+@@ -5,7 +5,7 @@
+ import { useAccess } from '@vben/access';
+ import { Page, useVbenModal } from '@vben/common-ui';
+ import {
+-  ElButton, ElCard, ElMessage, ElMessageBox, ElOption, ElPagination, ElSelect,
++  ElButton, ElCard, ElForm, ElFormItem, ElMessage, ElMessageBox, ElOption, ElPagination, ElSelect,
+   ElTable, ElTableColumn, ElTag,
+ } from 'element-plus';
+ 
+@@ -77,53 +77,69 @@
+   <Page auto-content-height>
+     <ScoreModal @success="loadData" />
+     <ImportModal @success="loadData" />
+-    <div class="flex h-full flex-col gap-4">
+-      <ElCard shadow="never">
+-        <div class="flex flex-wrap items-center gap-3">
+-          <div class="mr-2 text-base font-semibold">成绩与科目排名</div>
+-          <ElSelect v-model="examId" filterable class="!w-60" placeholder="选择考试" @change="pageNo = 1; loadData()">
+-            <ElOption v-for="item in exams" :key="item.id" :label="`${item.name} · ${item.code}`" :value="item.id!" />
+-          </ElSelect>
+-          <ElSelect v-model="subjectId" filterable class="!w-44" placeholder="选择排名科目" @change="pageNo = 1; loadData()">
+-            <ElOption v-for="item in subjects" :key="item.id" :label="item.name" :value="item.id!" />
+-          </ElSelect>
+-          <ElSelect v-model="scoreStatus" clearable class="!w-32" placeholder="成绩状态" @change="pageNo = 1; loadData()">
+-            <ElOption label="正常" :value="0" /><ElOption label="缺考" :value="1" /><ElOption label="免考" :value="2" />
+-          </ElSelect>
+-          <div class="ml-auto flex gap-2">
+-            <ElButton v-if="hasAccessByCodes(['edu:exam:score:create'])" @click="openImport">导入成绩</ElButton>
+-            <ElButton v-if="hasAccessByCodes(['edu:exam:score:create'])" type="primary" @click="openForm()">录入成绩</ElButton>
++    <div class="admin-list-layout">
++      <ElCard class="admin-list-filter-card" shadow="never">
++        <ElForm
++          aria-label="查询成绩"
++          class="admin-list-filter-grid"
++          label-position="top"
++          @submit.prevent
++        >
++          <ElFormItem label="考试">
++            <ElSelect v-model="examId" filterable placeholder="选择考试" @change="pageNo = 1; loadData()">
++              <ElOption v-for="item in exams" :key="item.id" :label="`${item.name} · ${item.code}`" :value="item.id!" />
++            </ElSelect>
++          </ElFormItem>
++          <ElFormItem label="排名科目">
++            <ElSelect v-model="subjectId" filterable placeholder="选择科目" @change="pageNo = 1; loadData()">
++              <ElOption v-for="item in subjects" :key="item.id" :label="item.name" :value="item.id!" />
++            </ElSelect>
++          </ElFormItem>
++          <ElFormItem label="成绩状态">
++            <ElSelect v-model="scoreStatus" clearable placeholder="全部状态" @change="pageNo = 1; loadData()">
++              <ElOption label="正常" :value="0" />
++              <ElOption label="缺考" :value="1" />
++              <ElOption label="免考" :value="2" />
++            </ElSelect>
++          </ElFormItem>
++        </ElForm>
++      </ElCard>
++
++      <ElCard shadow="never" class="admin-list-results" body-class="h-full flex flex-col !p-0">
++        <div class="flex flex-wrap items-center justify-between gap-3 border-b px-4 py-3">
++          <div>
++            <div v-if="selectedExam" class="font-semibold">{{ selectedExam.name }}</div>
++            <div class="text-sm text-muted-foreground">按当前科目成绩降序排名；同分并列，后续名次自动跳号</div>
++          </div>
++          <div v-if="hasAccessByCodes(['edu:exam:score:create'])" class="flex flex-wrap gap-2">
++            <ElButton @click="openImport">导入成绩</ElButton>
++            <ElButton class="!ml-0" type="primary" @click="openForm()">录入成绩</ElButton>
+           </div>
+         </div>
+-      </ElCard>
+-
+-      <ElCard shadow="never" class="min-h-0 flex-1" body-class="h-full flex flex-col !p-0">
+-        <div class="border-b px-5 py-4">
+-          <div class="font-semibold">{{ selectedExam?.name || '考试成绩' }}</div>
+-          <div class="mt-1 text-sm text-gray-500">按当前科目成绩降序排名；同分并列，后续名次自动跳号</div>
++        <div class="min-h-0 flex-1">
++          <ElTable v-loading="loading" :data="rows" height="100%" stripe>
++            <ElTableColumn type="index" label="#" width="58" />
++            <ElTableColumn prop="studentNo" label="学号" min-width="130" />
++            <ElTableColumn prop="studentName" label="学生姓名" min-width="120" />
++            <ElTableColumn prop="subjectName" label="科目" min-width="110" />
++            <ElTableColumn label="成绩" min-width="110" align="center">
++              <template #default="{ row }"><strong v-if="row.scoreStatus === 0" class="text-base">{{ row.score }}</strong><span v-else>-</span><span class="text-gray-400"> / {{ row.fullScore }}</span></template>
++            </ElTableColumn>
++            <ElTableColumn label="状态" width="90" align="center">
++              <template #default="{ row }"><ElTag :type="statusTag(row.scoreStatus).type as any" effect="plain">{{ statusTag(row.scoreStatus).text }}</ElTag></template>
++            </ElTableColumn>
++            <ElTableColumn label="科目排名" width="130" align="center">
++              <template #default="{ row }"><ElTag v-if="row.rankNo" type="warning" effect="dark">第 {{ row.rankNo }} 名</ElTag><span v-else>-</span><span v-if="row.rankTotal" class="ml-1 text-xs text-gray-400">/ {{ row.rankTotal }}</span></template>
++            </ElTableColumn>
++            <ElTableColumn prop="remark" label="备注" min-width="140" show-overflow-tooltip />
++            <ElTableColumn label="操作" width="130" fixed="right">
++              <template #default="{ row }">
++                <ElButton v-if="hasAccessByCodes(['edu:exam:score:update'])" link type="primary" @click="openForm(row)">编辑</ElButton>
++                <ElButton v-if="hasAccessByCodes(['edu:exam:score:delete'])" link type="danger" @click="remove(row)">删除</ElButton>
++              </template>
++            </ElTableColumn>
++          </ElTable>
+         </div>
+-        <ElTable v-loading="loading" :data="rows" height="100%" stripe>
+-          <ElTableColumn type="index" label="#" width="58" />
+-          <ElTableColumn prop="studentNo" label="学号" min-width="130" />
+-          <ElTableColumn prop="studentName" label="学生姓名" min-width="120" />
+-          <ElTableColumn prop="subjectName" label="科目" min-width="110" />
+-          <ElTableColumn label="成绩" min-width="110" align="center">
+-            <template #default="{ row }"><strong v-if="row.scoreStatus === 0" class="text-base">{{ row.score }}</strong><span v-else>-</span><span class="text-gray-400"> / {{ row.fullScore }}</span></template>
+-          </ElTableColumn>
+-          <ElTableColumn label="状态" width="90" align="center">
+-            <template #default="{ row }"><ElTag :type="statusTag(row.scoreStatus).type as any" effect="plain">{{ statusTag(row.scoreStatus).text }}</ElTag></template>
+-          </ElTableColumn>
+-          <ElTableColumn label="科目排名" width="130" align="center">
+-            <template #default="{ row }"><ElTag v-if="row.rankNo" type="warning" effect="dark">第 {{ row.rankNo }} 名</ElTag><span v-else>-</span><span v-if="row.rankTotal" class="ml-1 text-xs text-gray-400">/ {{ row.rankTotal }}</span></template>
+-          </ElTableColumn>
+-          <ElTableColumn prop="remark" label="备注" min-width="140" show-overflow-tooltip />
+-          <ElTableColumn label="操作" width="130" fixed="right">
+-            <template #default="{ row }">
+-              <ElButton v-if="hasAccessByCodes(['edu:exam:score:update'])" link type="primary" @click="openForm(row)">编辑</ElButton>
+-              <ElButton v-if="hasAccessByCodes(['edu:exam:score:delete'])" link type="danger" @click="remove(row)">删除</ElButton>
+-            </template>
+-          </ElTableColumn>
+-        </ElTable>
+         <div class="flex justify-end border-t px-5 py-3"><ElPagination v-model:current-page="pageNo" v-model:page-size="pageSize" :total="total" layout="total, sizes, prev, pager, next" @change="loadData" /></div>
+       </ElCard>
+     </div>
+diff --git a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/education/student/index.vue b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/education/student/index.vue
+--- a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/education/student/index.vue
++++ b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/education/student/index.vue
+@@ -20,10 +20,13 @@
+ </script>
+ 
+ <template>
+-  <GuardianRelationModal />
+   <CrudPage
+     :config="educationCrudConfigs.student!"
+     @extra-action="handleExtraAction"
+-  />
++  >
++    <template #modals>
++      <GuardianRelationModal />
++    </template>
++  </CrudPage>
+ </template>
+ 
+diff --git a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/infra/apiAccessLog/index.vue b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/infra/apiAccessLog/index.vue
+--- a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/infra/apiAccessLog/index.vue
++++ b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/infra/apiAccessLog/index.vue
+@@ -2,7 +2,7 @@
+ import type { VxeTableGridOptions } from '#/adapter/vxe-table';
+ import type { InfraApiAccessLogApi } from '#/api/infra/api-access-log';
+ 
+-import { DocAlert, Page, useVbenModal } from '@vben/common-ui';
++import { Page, useVbenModal } from '@vben/common-ui';
+ import { downloadFileFromBlobPart } from '@vben/utils';
+ 
+ import { ACTION_ICON, TableAction, useVbenVxeGrid } from '#/adapter/vxe-table';
+@@ -69,12 +69,8 @@
+ 
+ <template>
+   <Page auto-content-height>
+-    <template #doc>
+-      <DocAlert title="系统日志" url="https://doc.iocoder.cn/system-log/" />
+-    </template>
+-
+     <DetailModal @success="handleRefresh" />
+-    <Grid table-title="API 访问日志列表">
++    <Grid filter-card>
+       <template #toolbar-tools>
+         <TableAction
+           :actions="[
+diff --git a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/infra/apiErrorLog/index.vue b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/infra/apiErrorLog/index.vue
+--- a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/infra/apiErrorLog/index.vue
++++ b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/infra/apiErrorLog/index.vue
+@@ -2,7 +2,7 @@
+ import type { VxeTableGridOptions } from '#/adapter/vxe-table';
+ import type { InfraApiErrorLogApi } from '#/api/infra/api-error-log';
+ 
+-import { confirm, DocAlert, Page, useVbenModal } from '@vben/common-ui';
++import { confirm, Page, useVbenModal } from '@vben/common-ui';
+ import { InfraApiErrorLogProcessStatusEnum } from '@vben/constants';
+ import { downloadFileFromBlobPart } from '@vben/utils';
+ 
+@@ -90,12 +90,8 @@
+ 
+ <template>
+   <Page auto-content-height>
+-    <template #doc>
+-      <DocAlert title="系统日志" url="https://doc.iocoder.cn/system-log/" />
+-    </template>
+-
+     <DetailModal @success="handleRefresh" />
+-    <Grid table-title="API 错误日志列表">
++    <Grid filter-card>
+       <template #toolbar-tools>
+         <TableAction
+           :actions="[
+diff --git a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/infra/codegen/index.vue b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/infra/codegen/index.vue
+--- a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/infra/codegen/index.vue
++++ b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/infra/codegen/index.vue
+@@ -6,7 +6,7 @@
+ import { ref } from 'vue';
+ import { useRouter } from 'vue-router';
+ 
+-import { confirm, DocAlert, Page, useVbenModal } from '@vben/common-ui';
++import { confirm, Page, useVbenModal } from '@vben/common-ui';
+ import { isEmpty } from '@vben/utils';
+ 
+ import { ElLoading, ElMessage } from 'element-plus';
+@@ -190,25 +190,9 @@
+ </script>
+ <template>
+   <Page auto-content-height>
+-    <template #doc>
+-      <DocAlert
+-        title="代码生成（单表）"
+-        url="https://doc.iocoder.cn/new-feature/"
+-      />
+-      <DocAlert
+-        title="代码生成（树表）"
+-        url="https://doc.iocoder.cn/new-feature/tree/"
+-      />
+-      <DocAlert
+-        title="代码生成（主子表）"
+-        url="https://doc.iocoder.cn/new-feature/master-sub/"
+-      />
+-      <DocAlert title="单元测试" url="https://doc.iocoder.cn/unit-test/" />
+-    </template>
+-
+     <ImportModal @success="handleRefresh" />
+     <PreviewModal />
+-    <Grid table-title="代码生成列表">
++    <Grid filter-card>
+       <template #toolbar-tools>
+         <TableAction
+           :actions="[
+diff --git a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/infra/config/index.vue b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/infra/config/index.vue
+--- a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/infra/config/index.vue
++++ b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/infra/config/index.vue
+@@ -124,7 +124,7 @@
+ <template>
+   <Page auto-content-height>
+     <FormModal @success="handleRefresh" />
+-    <Grid table-title="参数列表">
++    <Grid filter-card>
+       <template #toolbar-tools>
+         <TableAction
+           :actions="[
+diff --git a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/infra/dataSourceConfig/index.vue b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/infra/dataSourceConfig/index.vue
+--- a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/infra/dataSourceConfig/index.vue
++++ b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/infra/dataSourceConfig/index.vue
+@@ -108,7 +108,7 @@
+ <template>
+   <Page auto-content-height>
+     <FormModal @success="handleRefresh" />
+-    <Grid table-title="数据源列表">
++    <Grid>
+       <template #toolbar-tools>
+         <TableAction
+           :actions="[
+diff --git a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/infra/demo/demo01/index.vue b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/infra/demo/demo01/index.vue
+--- a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/infra/demo/demo01/index.vue
++++ b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/infra/demo/demo01/index.vue
+@@ -126,7 +126,7 @@
+ <template>
+   <Page auto-content-height>
+     <FormModal @success="handleRefresh" />
+-    <Grid table-title="示例联系人列表">
++    <Grid filter-card>
+       <template #toolbar-tools>
+         <TableAction
+           :actions="[
+diff --git a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/infra/file/index.vue b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/infra/file/index.vue
+--- a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/infra/file/index.vue
++++ b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/infra/file/index.vue
+@@ -127,7 +127,7 @@
+ <template>
+   <Page auto-content-height>
+     <FormModal @success="handleRefresh" />
+-    <Grid table-title="文件列表">
++    <Grid filter-card>
+       <template #toolbar-tools>
+         <TableAction
+           :actions="[
+diff --git a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/infra/fileConfig/index.vue b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/infra/fileConfig/index.vue
+--- a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/infra/fileConfig/index.vue
++++ b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/infra/fileConfig/index.vue
+@@ -154,7 +154,7 @@
+ <template>
+   <Page auto-content-height>
+     <FormModal @success="handleRefresh" />
+-    <Grid table-title="文件配置列表">
++    <Grid filter-card>
+       <template #toolbar-tools>
+         <TableAction
+           :actions="[
+diff --git a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/infra/job/index.vue b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/infra/job/index.vue
+--- a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/infra/job/index.vue
++++ b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/infra/job/index.vue
+@@ -5,7 +5,7 @@
+ import { ref } from 'vue';
+ import { useRouter } from 'vue-router';
+ 
+-import { confirm, DocAlert, Page, useVbenModal } from '@vben/common-ui';
++import { confirm, Page, useVbenModal } from '@vben/common-ui';
+ import { InfraJobStatusEnum } from '@vben/constants';
+ import { downloadFileFromBlobPart, isEmpty } from '@vben/utils';
+ 
+@@ -195,15 +195,9 @@
+ 
+ <template>
+   <Page auto-content-height>
+-    <template #doc>
+-      <DocAlert title="定时任务" url="https://doc.iocoder.cn/job/" />
+-      <DocAlert title="异步任务" url="https://doc.iocoder.cn/async-task/" />
+-      <DocAlert title="消息队列" url="https://doc.iocoder.cn/message-queue/" />
+-    </template>
+-
+     <FormModal @success="handleRefresh" />
+     <DetailModal />
+-    <Grid table-title="定时任务列表">
++    <Grid filter-card>
+       <template #toolbar-tools>
+         <TableAction
+           :actions="[
+diff --git a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/system/loginlog/index.vue b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/system/loginlog/index.vue
+--- a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/system/loginlog/index.vue
++++ b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/system/loginlog/index.vue
+@@ -2,7 +2,7 @@
+ import type { VxeTableGridOptions } from '#/adapter/vxe-table';
+ import type { SystemLoginLogApi } from '#/api/system/login-log';
+ 
+-import { DocAlert, Page, useVbenModal } from '@vben/common-ui';
++import { Page, useVbenModal } from '@vben/common-ui';
+ import { downloadFileFromBlobPart } from '@vben/utils';
+ 
+ import { ACTION_ICON, TableAction, useVbenVxeGrid } from '#/adapter/vxe-table';
+@@ -66,12 +66,8 @@
+ 
+ <template>
+   <Page auto-content-height>
+-    <template #doc>
+-      <DocAlert title="系统日志" url="https://doc.iocoder.cn/system-log/" />
+-    </template>
+-
+     <DetailModal @success="handleRefresh" />
+-    <Grid table-title="登录日志列表">
++    <Grid filter-card>
+       <template #toolbar-tools>
+         <TableAction
+           :actions="[
+diff --git a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/system/mail/account/index.vue b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/system/mail/account/index.vue
+--- a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/system/mail/account/index.vue
++++ b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/system/mail/account/index.vue
+@@ -4,7 +4,7 @@
+ 
+ import { ref } from 'vue';
+ 
+-import { confirm, DocAlert, Page, useVbenModal } from '@vben/common-ui';
++import { confirm, Page, useVbenModal } from '@vben/common-ui';
+ import { isEmpty } from '@vben/utils';
+ 
+ import { ElLoading, ElMessage } from 'element-plus';
+@@ -115,12 +115,8 @@
+ </script>
+ <template>
+   <Page auto-content-height>
+-    <template #doc>
+-      <DocAlert title="邮件配置" url="https://doc.iocoder.cn/mail" />
+-    </template>
+-
+     <FormModal @success="handleRefresh" />
+-    <Grid table-title="邮箱账号列表">
++    <Grid filter-card>
+       <template #toolbar-tools>
+         <TableAction
+           :actions="[
+diff --git a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/system/mail/log/index.vue b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/system/mail/log/index.vue
+--- a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/system/mail/log/index.vue
++++ b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/system/mail/log/index.vue
+@@ -2,7 +2,7 @@
+ import type { VxeTableGridOptions } from '#/adapter/vxe-table';
+ import type { SystemMailLogApi } from '#/api/system/mail/log';
+ 
+-import { DocAlert, Page, useVbenModal } from '@vben/common-ui';
++import { Page, useVbenModal } from '@vben/common-ui';
+ import { DICT_TYPE } from '@vben/constants';
+ 
+ import { ACTION_ICON, TableAction, useVbenVxeGrid } from '#/adapter/vxe-table';
+@@ -60,12 +60,8 @@
+ </script>
+ <template>
+   <Page auto-content-height>
+-    <template #doc>
+-      <DocAlert title="邮件配置" url="https://doc.iocoder.cn/mail" />
+-    </template>
+-
+     <DetailModal @success="handleRefresh" />
+-    <Grid table-title="邮件日志列表">
++    <Grid filter-card>
+       <template #userInfo="{ row }">
+         <div v-if="row.userType && row.userId" class="flex items-center gap-1">
+           <DictTag :type="DICT_TYPE.USER_TYPE" :value="row.userType" />
+diff --git a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/system/mail/template/index.vue b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/system/mail/template/index.vue
+--- a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/system/mail/template/index.vue
++++ b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/system/mail/template/index.vue
+@@ -5,7 +5,7 @@
+ 
+ import { onMounted, ref } from 'vue';
+ 
+-import { confirm, DocAlert, Page, useVbenModal } from '@vben/common-ui';
++import { confirm, Page, useVbenModal } from '@vben/common-ui';
+ import { isEmpty } from '@vben/utils';
+ 
+ import { ElLoading, ElMessage } from 'element-plus';
+@@ -139,13 +139,9 @@
+ </script>
+ <template>
+   <Page auto-content-height>
+-    <template #doc>
+-      <DocAlert title="邮件配置" url="https://doc.iocoder.cn/mail" />
+-    </template>
+-
+     <FormModal @success="handleRefresh" />
+     <SendModal />
+-    <Grid table-title="邮件模板列表">
++    <Grid filter-card>
+       <template #toolbar-tools>
+         <TableAction
+           :actions="[
+diff --git a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/system/notice/index.vue b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/system/notice/index.vue
+--- a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/system/notice/index.vue
++++ b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/system/notice/index.vue
+@@ -131,7 +131,7 @@
+ <template>
+   <Page auto-content-height>
+     <FormModal @success="handleRefresh" />
+-    <Grid table-title="公告列表">
++    <Grid filter-card>
+       <template #toolbar-tools>
+         <TableAction
+           :actions="[
+diff --git a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/system/notify/message/index.vue b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/system/notify/message/index.vue
+--- a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/system/notify/message/index.vue
++++ b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/system/notify/message/index.vue
+@@ -2,8 +2,7 @@
+ import type { VxeTableGridOptions } from '#/adapter/vxe-table';
+ import type { SystemNotifyMessageApi } from '#/api/system/notify/message';
+ 
+-import { DocAlert, Page, useVbenModal } from '@vben/common-ui';
+-
++import { Page, useVbenModal } from '@vben/common-ui';
+ import { ACTION_ICON, TableAction, useVbenVxeGrid } from '#/adapter/vxe-table';
+ import { getNotifyMessagePage } from '#/api/system/notify/message';
+ import { $t } from '#/locales';
+@@ -59,12 +58,8 @@
+ 
+ <template>
+   <Page auto-content-height>
+-    <template #doc>
+-      <DocAlert title="站内信" url="https://doc.iocoder.cn/notify/" />
+-    </template>
+-
+     <DetailModal @success="handleRefresh" />
+-    <Grid table-title="站内信列表">
++    <Grid filter-card>
+       <template #actions="{ row }">
+         <TableAction
+           :actions="[
+diff --git a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/system/notify/template/index.vue b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/system/notify/template/index.vue
+--- a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/system/notify/template/index.vue
++++ b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/system/notify/template/index.vue
+@@ -4,7 +4,7 @@
+ 
+ import { ref } from 'vue';
+ 
+-import { confirm, DocAlert, Page, useVbenModal } from '@vben/common-ui';
++import { confirm, Page, useVbenModal } from '@vben/common-ui';
+ import { downloadFileFromBlobPart, isEmpty } from '@vben/utils';
+ 
+ import { ElLoading, ElMessage } from 'element-plus';
+@@ -134,13 +134,9 @@
+ 
+ <template>
+   <Page auto-content-height>
+-    <template #doc>
+-      <DocAlert title="站内信" url="https://doc.iocoder.cn/notify/" />
+-    </template>
+-
+     <FormModal @success="handleRefresh" />
+     <SendModal />
+-    <Grid table-title="站内信模板列表">
++    <Grid filter-card>
+       <template #toolbar-tools>
+         <TableAction
+           :actions="[
+diff --git a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/system/oauth2/client/index.vue b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/system/oauth2/client/index.vue
+--- a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/system/oauth2/client/index.vue
++++ b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/system/oauth2/client/index.vue
+@@ -4,7 +4,7 @@
+ 
+ import { ref } from 'vue';
+ 
+-import { confirm, DocAlert, Page, useVbenModal } from '@vben/common-ui';
++import { confirm, Page, useVbenModal } from '@vben/common-ui';
+ import { isEmpty } from '@vben/utils';
+ 
+ import { ElLoading, ElMessage } from 'element-plus';
+@@ -116,15 +116,8 @@
+ 
+ <template>
+   <Page auto-content-height>
+-    <template #doc>
+-      <DocAlert
+-        title="OAuth 2.0（SSO 单点登录）"
+-        url="https://doc.iocoder.cn/oauth2/"
+-      />
+-    </template>
+-
+     <FormModal @success="handleRefresh" />
+-    <Grid table-title="OAuth2 客户端列表">
++    <Grid filter-card>
+       <template #toolbar-tools>
+         <TableAction
+           :actions="[
+diff --git a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/system/oauth2/token/index.vue b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/system/oauth2/token/index.vue
+--- a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/system/oauth2/token/index.vue
++++ b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/system/oauth2/token/index.vue
+@@ -4,7 +4,7 @@
+ 
+ import { ref } from 'vue';
+ 
+-import { confirm, DocAlert, Page } from '@vben/common-ui';
++import { confirm, Page } from '@vben/common-ui';
+ import { isEmpty } from '@vben/utils';
+ 
+ import { ElLoading, ElMessage } from 'element-plus';
+@@ -99,14 +99,7 @@
+ 
+ <template>
+   <Page auto-content-height>
+-    <template #doc>
+-      <DocAlert
+-        title="OAuth 2.0（SSO 单点登录）"
+-        url="https://doc.iocoder.cn/oauth2/"
+-      />
+-    </template>
+-
+-    <Grid table-title="令牌列表">
++    <Grid filter-card>
+       <template #toolbar-tools>
+         <TableAction
+           :actions="[
+diff --git a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/system/operatelog/index.vue b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/system/operatelog/index.vue
+--- a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/system/operatelog/index.vue
++++ b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/system/operatelog/index.vue
+@@ -2,7 +2,7 @@
+ import type { VxeTableGridOptions } from '#/adapter/vxe-table';
+ import type { SystemOperateLogApi } from '#/api/system/operate-log';
+ 
+-import { DocAlert, Page, useVbenModal } from '@vben/common-ui';
++import { Page, useVbenModal } from '@vben/common-ui';
+ import { downloadFileFromBlobPart } from '@vben/utils';
+ 
+ import { ACTION_ICON, TableAction, useVbenVxeGrid } from '#/adapter/vxe-table';
+@@ -66,12 +66,8 @@
+ 
+ <template>
+   <Page auto-content-height>
+-    <template #doc>
+-      <DocAlert title="系统日志" url="https://doc.iocoder.cn/system-log/" />
+-    </template>
+-
+     <DetailModal @success="handleRefresh" />
+-    <Grid table-title="操作日志列表">
++    <Grid filter-card>
+       <template #toolbar-tools>
+         <TableAction
+           :actions="[
+diff --git a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/system/post/index.vue b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/system/post/index.vue
+--- a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/system/post/index.vue
++++ b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/system/post/index.vue
+@@ -124,7 +124,7 @@
+ <template>
+   <Page auto-content-height>
+     <FormModal @success="handleRefresh" />
+-    <Grid table-title="岗位列表">
++    <Grid filter-card>
+       <template #toolbar-tools>
+         <TableAction
+           :actions="[
+diff --git a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/system/role/index.vue b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/system/role/index.vue
+--- a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/system/role/index.vue
++++ b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/system/role/index.vue
+@@ -4,7 +4,7 @@
+ 
+ import { ref } from 'vue';
+ 
+-import { confirm, DocAlert, Page, useVbenModal } from '@vben/common-ui';
++import { confirm, Page, useVbenModal } from '@vben/common-ui';
+ import { downloadFileFromBlobPart, isEmpty } from '@vben/utils';
+ 
+ import { ElLoading, ElMessage } from 'element-plus';
+@@ -157,19 +157,11 @@
+ 
+ <template>
+   <Page auto-content-height>
+-    <template #doc>
+-      <DocAlert
+-        title="功能权限"
+-        url="https://doc.iocoder.cn/resource-permission"
+-      />
+-      <DocAlert title="数据权限" url="https://doc.iocoder.cn/data-permission" />
+-    </template>
+-
+     <FormModal @success="handleRefresh" />
+     <AssignDataPermissionFormModel @success="handleRefresh" />
+     <AssignEducationDataPermissionFormModel @success="handleRefresh" />
+     <AssignMenuFormModel @success="handleRefresh" />
+-    <Grid table-title="角色列表">
++    <Grid filter-card>
+       <template #toolbar-tools>
+         <TableAction
+           :actions="[
+diff --git a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/system/sms/channel/index.vue b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/system/sms/channel/index.vue
+--- a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/system/sms/channel/index.vue
++++ b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/system/sms/channel/index.vue
+@@ -4,7 +4,7 @@
+ 
+ import { ref } from 'vue';
+ 
+-import { confirm, DocAlert, Page, useVbenModal } from '@vben/common-ui';
++import { confirm, Page, useVbenModal } from '@vben/common-ui';
+ import { isEmpty } from '@vben/utils';
+ 
+ import { ElLoading, ElMessage } from 'element-plus';
+@@ -116,12 +116,8 @@
+ 
+ <template>
+   <Page auto-content-height>
+-    <template #doc>
+-      <DocAlert title="短信配置" url="https://doc.iocoder.cn/sms/" />
+-    </template>
+-
+     <FormModal @success="handleRefresh" />
+-    <Grid table-title="短信渠道列表">
++    <Grid filter-card>
+       <template #toolbar-tools>
+         <TableAction
+           :actions="[
+diff --git a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/system/sms/log/index.vue b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/system/sms/log/index.vue
+--- a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/system/sms/log/index.vue
++++ b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/system/sms/log/index.vue
+@@ -2,7 +2,7 @@
+ import type { VxeTableGridOptions } from '#/adapter/vxe-table';
+ import type { SystemSmsLogApi } from '#/api/system/sms/log';
+ 
+-import { DocAlert, Page, useVbenModal } from '@vben/common-ui';
++import { Page, useVbenModal } from '@vben/common-ui';
+ import { downloadFileFromBlobPart } from '@vben/utils';
+ 
+ import { ACTION_ICON, TableAction, useVbenVxeGrid } from '#/adapter/vxe-table';
+@@ -66,12 +66,8 @@
+ 
+ <template>
+   <Page auto-content-height>
+-    <template #doc>
+-      <DocAlert title="短信配置" url="https://doc.iocoder.cn/sms/" />
+-    </template>
+-
+     <DetailModal @success="handleRefresh" />
+-    <Grid table-title="短信日志列表">
++    <Grid filter-card>
+       <template #toolbar-tools>
+         <TableAction
+           :actions="[
+diff --git a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/system/sms/template/index.vue b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/system/sms/template/index.vue
+--- a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/system/sms/template/index.vue
++++ b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/system/sms/template/index.vue
+@@ -4,7 +4,7 @@
+ 
+ import { ref } from 'vue';
+ 
+-import { confirm, DocAlert, Page, useVbenModal } from '@vben/common-ui';
++import { confirm, Page, useVbenModal } from '@vben/common-ui';
+ import { downloadFileFromBlobPart, isEmpty } from '@vben/utils';
+ 
+ import { ElLoading, ElMessage } from 'element-plus';
+@@ -134,13 +134,9 @@
+ 
+ <template>
+   <Page auto-content-height>
+-    <template #doc>
+-      <DocAlert title="短信配置" url="https://doc.iocoder.cn/sms/" />
+-    </template>
+-
+     <FormModal @success="handleRefresh" />
+     <SendModal />
+-    <Grid table-title="短信模板列表">
++    <Grid filter-card>
+       <template #toolbar-tools>
+         <TableAction
+           :actions="[
+diff --git a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/system/social/client/index.vue b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/system/social/client/index.vue
+--- a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/system/social/client/index.vue
++++ b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/system/social/client/index.vue
+@@ -4,7 +4,7 @@
+ 
+ import { ref } from 'vue';
+ 
+-import { confirm, DocAlert, Page, useVbenModal } from '@vben/common-ui';
++import { confirm, Page, useVbenModal } from '@vben/common-ui';
+ import { isEmpty } from '@vben/utils';
+ 
+ import { ElLoading, ElMessage } from 'element-plus';
+@@ -116,12 +116,8 @@
+ 
+ <template>
+   <Page auto-content-height>
+-    <template #doc>
+-      <DocAlert title="三方登录" url="https://doc.iocoder.cn/social-user/" />
+-    </template>
+-
+     <FormModal @success="handleRefresh" />
+-    <Grid table-title="社交客户端列表">
++    <Grid filter-card>
+       <template #toolbar-tools>
+         <TableAction
+           :actions="[
+diff --git a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/system/social/user/index.vue b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/system/social/user/index.vue
+--- a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/system/social/user/index.vue
++++ b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/system/social/user/index.vue
+@@ -2,8 +2,7 @@
+ import type { VxeTableGridOptions } from '#/adapter/vxe-table';
+ import type { SystemSocialUserApi } from '#/api/system/social/user';
+ 
+-import { DocAlert, Page, useVbenModal } from '@vben/common-ui';
+-
++import { Page, useVbenModal } from '@vben/common-ui';
+ import { ACTION_ICON, TableAction, useVbenVxeGrid } from '#/adapter/vxe-table';
+ import { getSocialUserPage } from '#/api/system/social/user';
+ import { $t } from '#/locales';
+@@ -54,12 +53,8 @@
+ 
+ <template>
+   <Page auto-content-height>
+-    <template #doc>
+-      <DocAlert title="三方登录" url="https://doc.iocoder.cn/social-user/" />
+-    </template>
+-
+     <DetailModal />
+-    <Grid table-title="社交用户列表">
++    <Grid filter-card>
+       <template #actions="{ row }">
+         <TableAction
+           :actions="[
+diff --git a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/system/tenant/index.vue b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/system/tenant/index.vue
+--- a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/system/tenant/index.vue
++++ b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/system/tenant/index.vue
+@@ -4,7 +4,7 @@
+ 
+ import { ref } from 'vue';
+ 
+-import { confirm, DocAlert, Page, useVbenModal } from '@vben/common-ui';
++import { confirm, Page, useVbenModal } from '@vben/common-ui';
+ import { downloadFileFromBlobPart, isEmpty } from '@vben/utils';
+ 
+ import { ElLoading, ElMessage } from 'element-plus';
+@@ -122,12 +122,8 @@
+ </script>
+ <template>
+   <Page auto-content-height>
+-    <template #doc>
+-      <DocAlert title="SaaS 多租户" url="https://doc.iocoder.cn/saas-tenant/" />
+-    </template>
+-
+     <FormModal @success="handleRefresh" />
+-    <Grid table-title="租户列表">
++    <Grid filter-card>
+       <template #toolbar-tools>
+         <TableAction
+           :actions="[
+diff --git a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/system/tenantPackage/index.vue b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/system/tenantPackage/index.vue
+--- a/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/system/tenantPackage/index.vue
++++ b/yudao-ui/yudao-ui-admin-vben-master/apps/web-ele/src/views/system/tenantPackage/index.vue
+@@ -4,7 +4,7 @@
+ 
+ import { ref } from 'vue';
+ 
+-import { confirm, DocAlert, Page, useVbenModal } from '@vben/common-ui';
++import { confirm, Page, useVbenModal } from '@vben/common-ui';
+ import { isEmpty } from '@vben/utils';
+ 
+ import { ElLoading, ElMessage } from 'element-plus';
+@@ -116,12 +116,8 @@
+ 
+ <template>
+   <Page auto-content-height>
+-    <template #doc>
+-      <DocAlert title="SaaS 多租户" url="https://doc.iocoder.cn/saas-tenant/" />
+-    </template>
+-
+     <FormModal @success="handleRefresh" />
+-    <Grid table-title="租户套餐列表">
++    <Grid filter-card>
+       <template #toolbar-tools>
+         <TableAction
+           :actions="[
+diff --git a/yudao-ui/yudao-ui-admin-vben-master/packages/effects/plugins/src/vxe-table/types.ts b/yudao-ui/yudao-ui-admin-vben-master/packages/effects/plugins/src/vxe-table/types.ts
+--- a/yudao-ui/yudao-ui-admin-vben-master/packages/effects/plugins/src/vxe-table/types.ts
++++ b/yudao-ui/yudao-ui-admin-vben-master/packages/effects/plugins/src/vxe-table/types.ts
+@@ -157,6 +157,8 @@
+    * 表单配置
+    */
+   formOptions?: VbenFormProps<D, P>;
++  /** 在表格上方独立显示查询表单。 */
++  filterCard?: boolean;
+   /**
+    * 显示搜索表单
+    */
+diff --git a/yudao-ui/yudao-ui-admin-vben-master/packages/effects/plugins/src/vxe-table/use-vxe-grid.vue b/yudao-ui/yudao-ui-admin-vben-master/packages/effects/plugins/src/vxe-table/use-vxe-grid.vue
+--- a/yudao-ui/yudao-ui-admin-vben-master/packages/effects/plugins/src/vxe-table/use-vxe-grid.vue
++++ b/yudao-ui/yudao-ui-admin-vben-master/packages/effects/plugins/src/vxe-table/use-vxe-grid.vue
+@@ -39,6 +39,7 @@
+ 
+ import { VbenHelpTooltip, VbenLoading } from '@vben-core/shadcn-ui';
+ 
++import { createReusableTemplate } from '@vueuse/core';
+ import { VxeButton } from 'vxe-pc-ui';
+ import { VxeGrid, VxeUI } from 'vxe-table';
+ 
+@@ -69,6 +70,7 @@
+ const {
+   gridOptions,
+   class: className,
++  filterCard,
+   gridClass,
+   gridEvents,
+   formOptions,
+@@ -121,6 +123,8 @@
+     : separator.value.backgroundColor;
+ });
+ const slots: SetupContext['slots'] = useSlots();
++const hasFilterCard = computed(() => filterCard.value && !!formOptions.value);
++const [DefineSearchForm, SearchForm] = createReusableTemplate();
+ 
+ const [Form, formApi] = useTableForm({
+   compact: true,
+@@ -146,7 +150,9 @@
+   },
+   showCollapseButton: true,
+   submitButtonOptions: {
+-    content: computed(() => $t('common.search')),
++    content: computed(() =>
++      $t(hasFilterCard.value ? 'common.query' : 'common.search'),
++    ),
+   },
+   wrapperClass: 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3',
+ });
+@@ -157,6 +163,7 @@
+ 
+ const showToolbar = computed(() => {
+   return (
++    hasFilterCard.value ||
+     !!slots[TOOLBAR_ACTIONS]?.() ||
+     !!slots[TOOLBAR_TOOLS]?.() ||
+     showTableTitle.value
+@@ -360,7 +367,7 @@
+ 
+ // formOptions支持响应式
+ watch(
+-  formOptions,
++  [formOptions, hasFilterCard],
+   () => {
+     formApi.setState((prev: Record<string, any>) => {
+       const finalFormOptions: VbenFormProps = mergeWithArrayOverride(
+@@ -370,6 +377,16 @@
+       );
+       return {
+         ...finalFormOptions,
++        ...(hasFilterCard.value
++          ? {
++              actionLayout: formOptions.value?.actionLayout ?? 'inline',
++              layout: formOptions.value?.layout ?? 'vertical',
++              actionWrapperClass: cn(
++                formOptions.value?.actionWrapperClass,
++                'admin-list-filter-actions',
++              ),
++            }
++          : {}),
+         collapseTriggerResize: !!finalFormOptions.showCollapseButton,
+       };
+     });
+@@ -395,14 +412,60 @@
+ </script>
+ 
+ <template>
+-  <div :class="cn('h-full rounded-md bg-card', className)">
++  <div
++    :class="
++      cn(
++        hasFilterCard ? 'admin-list-layout' : 'h-full rounded-md bg-card',
++        className,
++      )
++    "
++  >
++    <DefineSearchForm>
++      <slot name="form">
++        <Form>
++          <template
++            v-for="slotName in delegatedFormSlots"
++            :key="slotName"
++            #[slotName]="slotProps"
++          >
++            <slot
++              :name="`${FORM_SLOT_PREFIX}${slotName}`"
++              v-bind="slotProps"
++            ></slot>
++          </template>
++          <template #reset-before="slotProps">
++            <slot name="reset-before" v-bind="slotProps"></slot>
++          </template>
++          <template #submit-before="slotProps">
++            <slot name="submit-before" v-bind="slotProps"></slot>
++          </template>
++          <template #expand-before="slotProps">
++            <slot name="expand-before" v-bind="slotProps"></slot>
++          </template>
++          <template #expand-after="slotProps">
++            <slot name="expand-after" v-bind="slotProps"></slot>
++          </template>
++        </Form>
++      </slot>
++    </DefineSearchForm>
++
++    <section
++      v-if="hasFilterCard"
++      v-show="showSearchForm !== false"
++      class="admin-list-filter-card admin-list-vxe-filter rounded-md border border-border bg-card"
++      :aria-label="$t('common.query')"
++    >
++      <SearchForm />
++    </section>
+     <VxeGrid
+       ref="gridRef"
+       :class="
+         cn(
+           'p-2',
+           {
+-            'pt-0': showToolbar && !formOptions,
++            'pt-0': showToolbar && (!formOptions || hasFilterCard),
++            'admin-list-results rounded-md border border-border bg-card':
++              hasFilterCard,
+           },
+           gridClass,
+         )
+@@ -445,7 +508,7 @@
+       </template>
+ 
+       <!-- form表单 -->
+-      <template #form>
++      <template v-if="!hasFilterCard" #form>
+         <div
+           v-if="formOptions"
+           v-show="showSearchForm !== false"
+@@ -462,32 +525,7 @@
+             )
+           "
+         >
+-          <slot name="form">
+-            <Form>
+-              <template
+-                v-for="slotName in delegatedFormSlots"
+-                :key="slotName"
+-                #[slotName]="slotProps"
+-              >
+-                <slot
+-                  :name="`${FORM_SLOT_PREFIX}${slotName}`"
+-                  v-bind="slotProps"
+-                ></slot>
+-              </template>
+-              <template #reset-before="slotProps">
+-                <slot name="reset-before" v-bind="slotProps"></slot>
+-              </template>
+-              <template #submit-before="slotProps">
+-                <slot name="submit-before" v-bind="slotProps"></slot>
+-              </template>
+-              <template #expand-before="slotProps">
+-                <slot name="expand-before" v-bind="slotProps"></slot>
+-              </template>
+-              <template #expand-after="slotProps">
+-                <slot name="expand-after" v-bind="slotProps"></slot>
+-              </template>
+-            </Form>
+-          </slot>
++          <SearchForm />
+           <div
+             v-if="isSeparator"
+             :style="{
+diff --git a/yudao-ui/yudao-ui-admin-vben-master/packages/styles/src/ele/index.css b/yudao-ui/yudao-ui-admin-vben-master/packages/styles/src/ele/index.css
+--- a/yudao-ui/yudao-ui-admin-vben-master/packages/styles/src/ele/index.css
++++ b/yudao-ui/yudao-ui-admin-vben-master/packages/styles/src/ele/index.css
+@@ -97,3 +97,113 @@
+     grid-template-columns: 1fr;
+   }
+ }
++
++/* Only list pages that explicitly select the shared filter layout use these styles. */
++.admin-list-layout {
++  display: flex;
++  min-width: 0;
++  min-height: 0;
++  height: 100%;
++  flex-direction: column;
++  gap: 12px;
++}
++
++.admin-list-results {
++  min-width: 0;
++  min-height: 0;
++  flex: 1;
++}
++
++.admin-list-layout-scroll > .admin-list-results {
++  flex: 1 0 auto;
++}
++
++.admin-list-filter-card {
++  flex: none;
++  min-width: 0;
++}
++
++.admin-list-vxe-filter {
++  container: admin-list-filter / inline-size;
++  padding: 12px 16px 4px;
++}
++
++.admin-list-filter-card > .el-card__body {
++  container: admin-list-filter / inline-size;
++  padding: 12px 16px;
++}
++
++.admin-list-filter-grid,
++.admin-list-vxe-filter > form > div {
++  display: grid;
++  grid-template-columns: minmax(0, 1fr);
++  column-gap: 16px;
++  align-items: end;
++}
++
++.admin-list-filter-grid {
++  row-gap: 12px;
++}
++
++.admin-list-filter-grid > *,
++.admin-list-vxe-filter > form > div > * {
++  min-width: 0;
++}
++
++.admin-list-filter-grid :is(.el-input, .el-select, .el-date-editor),
++.admin-list-vxe-filter :is(.el-input, .el-select, .el-date-editor) {
++  width: 100%;
++  max-width: 100%;
++}
++
++.admin-list-filter-grid .el-form-item {
++  margin: 0;
++}
++
++.admin-list-filter-actions,
++.admin-list-toolbar {
++  display: flex;
++  flex-wrap: wrap;
++  align-items: center;
++  gap: 8px;
++}
++
++.admin-list-filter-actions {
++  justify-content: flex-start;
++}
++
++.admin-list-toolbar {
++  margin-bottom: 12px;
++  justify-content: flex-end;
++}
++
++.admin-list-filter-actions .el-button + .el-button,
++.admin-list-toolbar .el-button + .el-button {
++  margin-left: 0;
++}
++
++@container admin-list-filter (min-width: 550px) {
++  .admin-list-filter-grid,
++  .admin-list-vxe-filter > form > div {
++    grid-template-columns: repeat(2, minmax(0, 1fr));
++  }
++
++  .admin-list-filter-grid > :has(.el-date-editor--daterange, .el-date-editor--datetimerange),
++  .admin-list-vxe-filter > form > div > :has(.el-date-editor--daterange, .el-date-editor--datetimerange) {
++    grid-column: span 2;
++  }
++}
++
++@container admin-list-filter (min-width: 820px) {
++  .admin-list-filter-grid,
++  .admin-list-vxe-filter > form > div {
++    grid-template-columns: repeat(3, minmax(0, 1fr));
++  }
++}
++
++@container admin-list-filter (min-width: 1080px) {
++  .admin-list-filter-grid,
++  .admin-list-vxe-filter > form > div {
++    grid-template-columns: repeat(4, minmax(0, 1fr));
++  }
++}

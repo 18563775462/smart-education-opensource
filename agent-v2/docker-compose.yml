@@ -1,0 +1,60 @@
+services:
+  checkpoint-db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: education_agent
+      POSTGRES_USER: education_agent
+      POSTGRES_PASSWORD: education_agent_local
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U education_agent -d education_agent"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - education-agent-checkpoints:/var/lib/postgresql/data
+
+  agent-v2:
+    build: .
+    user: "${AGENT_V2_DEV_USER:-1000:1000}"
+    depends_on:
+      checkpoint-db:
+        condition: service_healthy
+    environment:
+      AGENT_V2_MODEL: ${AGENT_V2_MODEL:-gpt-4.1-mini}
+      AGENT_V2_OPENAI_API_KEY: ${AGENT_V2_OPENAI_API_KEY:-}
+      AGENT_V2_OPENAI_BASE_URL: ${AGENT_V2_OPENAI_BASE_URL:-}
+      AGENT_V2_MODEL_PROVIDERS: '${AGENT_V2_MODEL_PROVIDERS:-[]}'
+      AGENT_V2_YUDAO_BASE_URL: http://host.docker.internal:48080/admin-api
+      AGENT_V2_USE_YUDAO_MODEL_PROXY: ${AGENT_V2_USE_YUDAO_MODEL_PROXY:-true}
+      AGENT_V2_YUDAO_MODEL_ID: ${AGENT_V2_YUDAO_MODEL_ID:-}
+      AGENT_V2_CHECKPOINT_DATABASE_URL: postgresql://education_agent:education_agent_local@checkpoint-db:5432/education_agent
+      AGENT_V2_THREAD_NAMESPACE_SECRET: ${AGENT_V2_THREAD_NAMESPACE_SECRET:?Set a stable private secret of at least 32 characters in agent-v2/.env}
+      AGENT_V2_RUNTIME_KEY_FILE: /run/secrets/agent-runtime-key
+      AGENT_V2_SKILLS_ENABLED: ${AGENT_V2_SKILLS_ENABLED:-false}
+      AGENT_V2_AGENTIC_RAG_ENABLED: ${AGENT_V2_AGENTIC_RAG_ENABLED:-true}
+      AGENT_V2_AGENTIC_RAG_TOP_K: ${AGENT_V2_AGENTIC_RAG_TOP_K:-20}
+      AGENT_V2_AGENTIC_RAG_TOP_N: ${AGENT_V2_AGENTIC_RAG_TOP_N:-5}
+      AGENT_V2_AGENTIC_RAG_MAX_REWRITES: ${AGENT_V2_AGENTIC_RAG_MAX_REWRITES:-1}
+      AGENT_V2_AGENTIC_RAG_MAX_GROUNDING_REPAIRS: ${AGENT_V2_AGENTIC_RAG_MAX_GROUNDING_REPAIRS:-1}
+      AGENT_V2_AGENTIC_RAG_MAX_EVIDENCE_CHARS: ${AGENT_V2_AGENTIC_RAG_MAX_EVIDENCE_CHARS:-12000}
+      AGENT_V2_STREAM_HEARTBEAT_SECONDS: ${AGENT_V2_STREAM_HEARTBEAT_SECONDS:-15}
+      AGENT_V2_MAX_CONCURRENT_STREAMS: ${AGENT_V2_MAX_CONCURRENT_STREAMS:-64}
+      AGENT_V2_STREAM_REQUESTS_PER_MINUTE: ${AGENT_V2_STREAM_REQUESTS_PER_MINUTE:-60}
+      AGENT_V2_SUMMARY_RETENTION_DAYS: ${AGENT_V2_SUMMARY_RETENTION_DAYS:-180}
+      AGENT_V2_CHECKPOINT_RETENTION_DAYS: ${AGENT_V2_CHECKPOINT_RETENTION_DAYS:-180}
+      AGENT_V2_MAX_MODEL_CALLS_PER_TURN: ${AGENT_V2_MAX_MODEL_CALLS_PER_TURN:-16}
+      AGENT_V2_STAFF_EMPTY_WHITELIST_MODE: ${AGENT_V2_STAFF_EMPTY_WHITELIST_MODE:-deny}
+    volumes:
+      - type: bind
+        source: ${AGENT_V2_RUNTIME_KEY_FILE:-./local/runtime.key}
+        target: /run/secrets/agent-runtime-key
+        read_only: true
+        bind:
+          create_host_path: false
+    ports:
+      - "127.0.0.1:48090:48090"
+
+volumes:
+  education-agent-checkpoints:

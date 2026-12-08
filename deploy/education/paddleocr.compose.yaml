@@ -1,0 +1,12 @@
+services:
+  agent-v2:
+    environment:
+      AGENT_V2_PADDLEOCR_ENABLED: "true"
+      AGENT_V2_PADDLEOCR_ACCESS_TOKEN_FILE: /run/secrets/paddleocr-token
+    volumes:
+      - type: bind
+        source: ./secrets/paddleocr-token
+        target: /run/secrets/paddleocr-token
+        read_only: true
+        bind:
+          create_host_path: false
